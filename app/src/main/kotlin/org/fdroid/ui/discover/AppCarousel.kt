@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -109,7 +110,10 @@ fun AppBox(app: AppDiscoverItem, onAppTap: (AppDiscoverItem) -> Unit) {
 private fun AppName(name: String, modifier: Modifier = Modifier) {
   Text(
     text = name,
-    style = MaterialTheme.typography.bodySmall,
+    style =
+      MaterialTheme.typography.bodySmall.copy(
+        lineBreak = LineBreak.Paragraph.copy(strategy = LineBreak.Strategy.Balanced),
+      ),
     minLines = 2,
     maxLines = 2,
     lineHeight = 14.sp,
