@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import androidx.core.content.edit
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -69,6 +68,7 @@ class PanicActivity : AppCompatActivity() {
         }
       }
     }
+    // normally we wouldn't do this in an activity, but PanicKit library insists on it
     lifecycleScope.launch {
       repeatOnLifecycle(Lifecycle.State.STARTED) {
         viewModel.appFlow.drop(1).collect { packageName ->
@@ -95,14 +95,7 @@ class PanicActivity : AppCompatActivity() {
             panicAppName = panicAppName,
             onConfirm = {
               val pkg = getCallerPackageName()
-              if (pkg != null) {
-                PanicResponder.setTriggerPackageName(this@PanicActivity, pkg)
-                val prefs = getSharedPreferences("${packageName}_preferences", MODE_PRIVATE)
-                prefs.edit { putString(PREF_TRIGGER_PACKAGE_NAME, pkg) }
-                viewModel.setTriggerPackageName(pkg)
-              } else {
-                // it's not clear what can be done in this state, so currently it's a no-op
-              }
+              if (pkg != null) viewModel.setTriggerPackageName(pkg)
               setResult(RESULT_OK)
               showPanicDialog = false
             },

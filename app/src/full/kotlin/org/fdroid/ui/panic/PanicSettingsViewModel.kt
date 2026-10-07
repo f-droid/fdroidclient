@@ -133,7 +133,6 @@ constructor(
   }
 
   override fun onCleared() {
-    super.onCleared()
     // remove listener to avoid leaks
     settingsManager.prefs.unregisterOnSharedPreferenceChangeListener(syncExitHidePrefs)
   }
