@@ -74,6 +74,7 @@ class PanicActivity : AppCompatActivity() {
         viewModel.appFlow.drop(1).collect { packageName ->
           log.info { "Setting panic trigger package name..." }
           PanicResponder.setTriggerPackageName(this@PanicActivity, packageName)
+          viewModel.pinTriggerSigners(packageName)
         }
       }
     }
@@ -94,7 +95,7 @@ class PanicActivity : AppCompatActivity() {
           PanicConfirmationDialog(
             panicAppName = panicAppName,
             onConfirm = {
-              val pkg = getCallerPackageName()
+              val pkg = getCallerPackageName(this@PanicActivity)
               if (pkg != null) viewModel.setTriggerPackageName(pkg)
               setResult(RESULT_OK)
               showPanicDialog = false
@@ -129,7 +130,7 @@ class PanicActivity : AppCompatActivity() {
         val prefs = getSharedPreferences("${packageName}_preferences", MODE_PRIVATE)
         val packagePref: String =
           prefs.getString(PREF_TRIGGER_PACKAGE_NAME, null) ?: Panic.PACKAGE_NAME_NONE
-        val callerPackageName: String? = getCallerPackageName()
+        val callerPackageName: String? = getCallerPackageName(this)
         if (callerPackageName != packagePref) {
           showPanicDialog = true
 
@@ -153,17 +154,6 @@ class PanicActivity : AppCompatActivity() {
         log.warn { "Panic app disconnect action not supported " }
       }
     }
-  }
-
-  private fun getCallerPackageName(): String? {
-    // attempt various methods of determining the package that started this activity
-    if (callingPackage != null) {
-      return callingPackage
-    }
-    if (callingActivity?.packageName != null) {
-      return callingActivity?.packageName
-    }
-    return null
   }
 }
 
