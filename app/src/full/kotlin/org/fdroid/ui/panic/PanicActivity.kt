@@ -163,9 +163,6 @@ class PanicActivity : AppCompatActivity() {
     if (callingActivity?.packageName != null) {
       return callingActivity?.packageName
     }
-    if (intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME) != null) {
-      return intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)
-    }
     return null
   }
 }
