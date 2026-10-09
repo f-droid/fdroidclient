@@ -40,8 +40,7 @@ class PanicResponderActivity : AppCompatActivity() {
 
     if (receivedTriggerFromConnectedApp(this)) {
       val callerPackageName = getCallerPackageName(this)
-      val isAllowedTrigger = viewModel.isAllowedTrigger(callerPackageName)
-      if (isAllowedTrigger) {
+      if (viewModel.isAllowedTrigger(callerPackageName)) {
         if (viewModel.hideApp) {
           viewModel.changeAppIcon(AppIcon.Calculator)
         }
