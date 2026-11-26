@@ -20,8 +20,10 @@ android {
     applicationId = "org.fdroid"
     minSdk = 24
     targetSdk = 37
-    versionCode = 2000053
-    versionName = "2.0.3"
+    // Version name: X.Y.Z-alphaN
+    // Version code: XXXYYYZNN
+    versionCode = 2001000
+    versionName = "2.1.0-alpha0"
 
     testInstrumentationRunner = "org.fdroid.HiltTestRunner"
   }
