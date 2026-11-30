@@ -57,6 +57,7 @@ internal class UpdateInstallerTest {
     mockkStatic("org.fdroid.ui.utils.UiUtilsKt")
     every { context.packageName } returns OWN_PACKAGE_NAME
     every { db.getAppDao() } returns appDao
+    every { appInstallManager.cancel(any()) } just runs
   }
 
   private fun createUpdateInstaller(): UpdateInstaller {
@@ -85,6 +86,7 @@ internal class UpdateInstallerTest {
   @Test
   fun `updateAll preApproval is true for single app and forced false for multiple`() =
     testScope.runTest {
+      every { appInstallManager.setWaitingState(any(), any(), any(), any(), any()) } just runs
       every { repoManager.getRepository(1L) } returns makeRepository()
       coEvery { appInstallManager.install(any(), any(), any(), any(), any(), any(), any()) } returns
         mockk()
@@ -156,14 +158,13 @@ internal class UpdateInstallerTest {
     every { appDao.getApp(1L, otherPkg) } returns makeApp(packageName = otherPkg)
     every {
       appInstallManager.setWaitingState(
-        packageName = OWN_PACKAGE_NAME,
+        packageName = any(),
         name = any(),
         versionName = any(),
         currentVersionName = any(),
         lastUpdated = any(),
       )
     } just runs
-    every { appInstallManager.cancel(OWN_PACKAGE_NAME) } just runs
 
     val updates =
       listOf(
@@ -213,7 +214,10 @@ internal class UpdateInstallerTest {
         iconModel = any(),
         canAskPreApprovalNow = any(),
       )
+      appInstallManager.cancel(any())
     }
+    // setWaitingState was called for both apps
+    verify(exactly = 2) { appInstallManager.setWaitingState(any(), any(), any(), any(), any()) }
   }
 
   @Test
@@ -228,12 +232,15 @@ internal class UpdateInstallerTest {
             update = ver,
           ),
         )
+      every { appDao.getApp(1L, "com.example.app") } returns makeApp()
+      every {
+        appInstallManager.setWaitingState("com.example.app", any(), any(), any(), any())
+      } just runs
       coEvery { appInstallManager.install(any(), any(), any(), any(), any(), any(), any()) } returns
         mockk()
 
       // repo is null
       every { repoManager.getRepository(1L) } returns null
-      every { appDao.getApp(1L, "com.example.app") } returns makeApp()
       every { context.isAppInForeground() } returns false
       createUpdateInstaller().updateAll(updates, canAskPreApprovalNow = false)
       advanceUntilIdle()
