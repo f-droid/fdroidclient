@@ -152,8 +152,8 @@ fun DetailsPresenter(
         }
       }
       .value
-  val installState =
-    appInstallManager.getAppFlow(packageName).collectAsState(InstallState.Unknown).value
+  val installFlow = remember(packageName) { appInstallManager.getAppFlow(packageName) }
+  val installState = installFlow.collectAsState(InstallState.Unknown).value
 
   val possibleUpdate =
     remember(versions, appPrefs, packageInfo) {

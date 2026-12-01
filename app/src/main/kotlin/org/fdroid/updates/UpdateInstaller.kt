@@ -15,6 +15,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import mu.KotlinLogging
 import org.fdroid.LocaleChooser.getBestLocale
+import org.fdroid.database.AppMetadata
 import org.fdroid.database.AppVersion
 import org.fdroid.database.FDroidDatabase
 import org.fdroid.index.RepoManager
@@ -59,19 +60,14 @@ constructor(
     val canRequestPreApproval = canAskPreApprovalNow && appsToUpdate.size == 1
     val isForeground = context.isAppInForeground()
 
-    // separate the update for our own app (if present) from the rest,
-    // so we can defer it until the end and do all other updates in parallel first
-    val (ownAppList, otherApps) = appsToUpdate.partition { it.packageName == context.packageName }
-    // set our own app to "waiting for install" state, so the UI can reflect that immediately
-    val ownApp = ownAppList.firstOrNull()
-    if (ownApp != null) setOwnAppWaitingState(ownApp)
+    val queue = setWaitingGetQueue(appsToUpdate)
 
     try {
       // Update all non-self apps first, then our own package at the end.
-      updateAppsInParallel(otherApps, canRequestPreApproval)
+      updateAppsInParallel(queue.updates, canRequestPreApproval)
 
       // If available, we update ourselves last
-      ownApp?.let { update ->
+      queue.ownAppUpdate?.let { update ->
         if (isForeground) {
           // enable the receiver only if the app was in the foreground when updates were started,
           // so the user can easily re-launch it. It will get disabled again in the app's onCreate
@@ -80,15 +76,41 @@ constructor(
         updateApp(update, canRequestPreApproval)
       }
     } finally {
-      // If the coroutine was canceled or an exception occurred before install() was called for
-      // our own app, ensure the Waiting state is cleared so the app doesn't get stuck.
+      // If the coroutine was canceled or an exception occurred before install() was called,
+      // ensure the Waiting state is cleared so the apps don't get stuck.
       // cancel() is a no-op if own app completed installed and is no longer in Waiting.
-      if (ownApp != null) appInstallManager.cancel(ownApp.packageName)
+      appsToUpdate.forEach { appInstallManager.cancel(it.packageName) }
     }
   }
 
+  private fun setWaitingGetQueue(appsToUpdate: List<AppUpdateItem>): UpdateQueue {
+    // set all apps to "waiting for install" state, so the UI can reflect that immediately
+    val queue = appsToUpdate.map { update ->
+      val app = db.getAppDao().getApp(update.repoId, update.packageName)
+      appInstallManager.setWaitingState(
+        packageName = update.packageName,
+        name = app?.metadata?.name.getBestLocale(LocaleListCompat.getDefault()) ?: UNKNOWN_APP_NAME,
+        versionName = update.update.versionName,
+        currentVersionName = update.installedVersionName,
+        lastUpdated = update.update.added,
+      )
+      WaitingUpdate(
+        item = update,
+        metadata = app?.metadata,
+      )
+    }
+    // separate the update for our own app (if present) from the rest,
+    // so we can defer it until the end and do all other updates in parallel first
+    val (ownAppList, otherApps) = queue.partition { it.item.packageName == context.packageName }
+
+    return UpdateQueue(
+      ownAppUpdate = ownAppList.firstOrNull(),
+      updates = otherApps,
+    )
+  }
+
   private suspend fun updateAppsInParallel(
-    apps: List<AppUpdateItem>,
+    apps: List<WaitingUpdate>,
     canRequestPreApproval: Boolean,
   ) {
     val concurrencyLimit = min(Runtime.getRuntime().availableProcessors(), MAX_CONCURRENT_UPDATES)
@@ -106,7 +128,7 @@ constructor(
           //  so maybe not high priority.
           semaphore.withPermit {
             num += 1
-            log.info { "Starting update for ${update.packageName} (${num}/${apps.size})" }
+            log.info { "Starting update for ${update.item.packageName} (${num}/${apps.size})" }
             currentCoroutineContext().ensureActive()
             updateApp(update, canRequestPreApproval)
           }
@@ -117,27 +139,25 @@ constructor(
     currentCoroutineContext().ensureActive()
   }
 
-  private fun setOwnAppWaitingState(update: AppUpdateItem) {
-    val app = db.getAppDao().getApp(update.repoId, update.packageName)
-    appInstallManager.setWaitingState(
-      packageName = update.packageName,
-      name = app?.metadata?.name.getBestLocale(LocaleListCompat.getDefault()) ?: UNKNOWN_APP_NAME,
-      versionName = update.update.versionName,
-      currentVersionName = update.installedVersionName,
-      lastUpdated = update.update.added,
-    )
-  }
-
-  private suspend fun updateApp(update: AppUpdateItem, canAskPreApprovalNow: Boolean) {
-    val app = db.getAppDao().getApp(update.repoId, update.packageName)
+  private suspend fun updateApp(update: WaitingUpdate, canAskPreApprovalNow: Boolean) {
     appInstallManager.install(
-      packageName = update.packageName,
-      appMetadata = app?.metadata,
-      version = update.update as AppVersion,
-      currentVersionName = update.installedVersionName,
-      repo = repoManager.getRepository(update.repoId),
-      iconModel = update.iconModel,
+      packageName = update.item.packageName,
+      appMetadata = update.metadata,
+      version = update.item.update as AppVersion,
+      currentVersionName = update.item.installedVersionName,
+      repo = repoManager.getRepository(update.item.repoId),
+      iconModel = update.item.iconModel,
       canAskPreApprovalNow = canAskPreApprovalNow,
     )
   }
 }
+
+private data class UpdateQueue(
+  val ownAppUpdate: WaitingUpdate?,
+  val updates: List<WaitingUpdate>,
+)
+
+private data class WaitingUpdate(
+  val item: AppUpdateItem,
+  val metadata: AppMetadata?,
+)

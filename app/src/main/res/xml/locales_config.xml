@@ -40,6 +40,7 @@
     <locale android:name="pt-PT" />
     <locale android:name="ro" />
     <locale android:name="ru" />
+    <locale android:name="sc" />
     <locale android:name="sk" />
     <locale android:name="sl" />
     <locale android:name="sq" />
@@ -49,6 +50,7 @@
     <locale android:name="uk" />
     <locale android:name="uz" />
     <locale android:name="vi" />
+    <locale android:name="yue" />
     <locale android:name="zh-CN" />
     <locale android:name="zh-TW" />
 </locale-config>

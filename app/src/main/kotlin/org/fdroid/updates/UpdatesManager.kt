@@ -5,7 +5,6 @@ import android.content.pm.PackageInfo
 import androidx.core.os.LocaleListCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.ktor.client.engine.ProxyConfig
-import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.milliseconds
@@ -56,8 +55,6 @@ constructor(
   private val _numUpdates = MutableStateFlow(0)
   val numUpdates = _numUpdates.asStateFlow()
 
-  private val isUpdatingApps = AtomicBoolean(false)
-
   /**
    * The time in milliseconds of the (earliest!) next repository update run. This is
    * [Long.MAX_VALUE], if no time is known.
@@ -83,14 +80,8 @@ constructor(
     coroutineScope.launch {
       // delay initial check for updates a bit, so we don't hammer the DB during start-up
       delay(1500.milliseconds)
-      // auto-refresh updates when installed apps change
-      installedAppsCache.installedApps.filterNotNull().collect {
-        if (isUpdatingApps.get()) {
-          log.info { "Skipping update check because updates are currently being installed" }
-        } else {
-          loadUpdates(it)
-        }
-      }
+      // Auto-refresh updates when installed apps change.
+      installedAppsCache.installedApps.filterNotNull().collect { loadUpdates(it) }
     }
   }
 
@@ -164,16 +155,6 @@ constructor(
    */
   suspend fun updateAll(canAskPreApprovalNow: Boolean) {
     val appsToUpdate = updates.value ?: updates.firstOrNull() ?: return
-    if (isUpdatingApps.compareAndSet(false, true)) {
-      try {
-        log.info { "Starting update process for ${appsToUpdate.size} apps..." }
-        updateInstaller.updateAll(appsToUpdate, canAskPreApprovalNow)
-      } finally {
-        isUpdatingApps.set(false)
-        log.info { "Update process finished" }
-      }
-    } else {
-      log.info { "Update process is already running, skipping updateAll()" }
-    }
+    updateInstaller.updateAll(appsToUpdate, canAskPreApprovalNow)
   }
 }

@@ -1,3 +1,30 @@
+### 2.1.0-alpha0 (2026-11-27)
+
+* Pull to refresh in My Apps (replaced menu item)
+* Ask for permissions during new onboarding screens
+* Show app permissions in app details
+* New automatic app update option: as soon as possible
+* Add app shortcuts for My Apps and Search
+* Sort new apps by added date in Discover
+* Search results show when apps were last updated
+* New loading animation for Discover screen
+* Show a 'beta' badge in app details with an opt-in toggle
+* Improve app list filter UX
+* Improve transition animations (Thanks doggoofspeed and leekleak!)
+* Improve AppDetails loading animation
+* Improving UX when adding repositories
+* Apps in install history are now clickable
+* New icons for donation links
+* Shorter titlebar title for author view (Thanks LK!)
+* Adapt anti-feature onboarding to small screens (Thanks Jose!)
+* Add dark version of screenshot placeholder
+* Show loading screen during DB migrations instead hanging UI
+* Don't enable disabled apps via updates
+* Don't show empty state in My Apps while apps are loading
+* Fix issue with screen rotation and intent processing
+* Don't enqueue hundreds of workers in WifiStateChangeService
+* Fix crashes on invalid repo URIs
+
 ### 2.0.3 (2026-10-29)
 
 * Include more complete translations: bn, in, iw, kk, uz
