@@ -29,6 +29,7 @@ import org.fdroid.database.Repository
 import org.fdroid.download.PackageName
 import org.fdroid.index.RepoManager
 import org.fdroid.install.AppInstallManager
+import org.fdroid.install.InstallState
 import org.fdroid.ui.apps.AppUpdateItem
 import org.fdroid.ui.utils.isAppInForeground
 import org.junit.Before
@@ -58,6 +59,7 @@ internal class UpdateInstallerTest {
     every { context.packageName } returns OWN_PACKAGE_NAME
     every { db.getAppDao() } returns appDao
     every { appInstallManager.cancel(any()) } just runs
+    every { appInstallManager.setWaitingStates(any()) } just runs
   }
 
   private fun createUpdateInstaller(): UpdateInstaller {
@@ -80,13 +82,12 @@ internal class UpdateInstallerTest {
     coVerify(exactly = 0) {
       appInstallManager.install(any(), any(), any(), any(), any(), any(), any())
     }
-    verify(exactly = 0) { appInstallManager.setWaitingState(any(), any(), any(), any(), any()) }
+    verify(exactly = 0) { appInstallManager.setWaitingStates(any()) }
   }
 
   @Test
   fun `updateAll preApproval is true for single app and forced false for multiple`() =
     testScope.runTest {
-      every { appInstallManager.setWaitingState(any(), any(), any(), any(), any()) } just runs
       every { repoManager.getRepository(1L) } returns makeRepository()
       coEvery { appInstallManager.install(any(), any(), any(), any(), any(), any(), any()) } returns
         mockk()
@@ -156,16 +157,6 @@ internal class UpdateInstallerTest {
       makeAppVersion(packageName = OWN_PACKAGE_NAME, versionName = "3.0", added = 9999L)
     every { appDao.getApp(1L, OWN_PACKAGE_NAME) } returns makeApp(packageName = OWN_PACKAGE_NAME)
     every { appDao.getApp(1L, otherPkg) } returns makeApp(packageName = otherPkg)
-    every {
-      appInstallManager.setWaitingState(
-        packageName = any(),
-        name = any(),
-        versionName = any(),
-        currentVersionName = any(),
-        lastUpdated = any(),
-      )
-    } just runs
-
     val updates =
       listOf(
         makeAppUpdateItem(
@@ -181,12 +172,12 @@ internal class UpdateInstallerTest {
     advanceUntilIdle()
 
     verify(exactly = 1) {
-      appInstallManager.setWaitingState(
-        packageName = OWN_PACKAGE_NAME,
-        name = any(),
-        versionName = "3.0",
-        currentVersionName = "2.0",
-        lastUpdated = 9999L,
+      appInstallManager.setWaitingStates(
+        match { states ->
+          states.keys == setOf(OWN_PACKAGE_NAME, otherPkg) &&
+            states[OWN_PACKAGE_NAME] == InstallState.Waiting("Example App", "3.0", "2.0", 9999L) &&
+            states[otherPkg] == InstallState.Waiting("Example App", "2.0", "1.0", 1000L)
+        },
       )
       context.packageManager.setComponentEnabledSetting(
         any(),
@@ -217,7 +208,11 @@ internal class UpdateInstallerTest {
       appInstallManager.cancel(any())
     }
     // setWaitingState was called for both apps
-    verify(exactly = 2) { appInstallManager.setWaitingState(any(), any(), any(), any(), any()) }
+    verify(exactly = 1) {
+      appInstallManager.setWaitingStates(
+        match { states -> states.keys == setOf(OWN_PACKAGE_NAME, otherPkg) },
+      )
+    }
   }
 
   @Test
@@ -233,9 +228,6 @@ internal class UpdateInstallerTest {
           ),
         )
       every { appDao.getApp(1L, "com.example.app") } returns makeApp()
-      every {
-        appInstallManager.setWaitingState("com.example.app", any(), any(), any(), any())
-      } just runs
       coEvery { appInstallManager.install(any(), any(), any(), any(), any(), any(), any()) } returns
         mockk()
 
@@ -266,7 +258,6 @@ internal class UpdateInstallerTest {
       every { appDao.getApp(1L, OWN_PACKAGE_NAME) } returns makeApp(packageName = OWN_PACKAGE_NAME)
       every { appDao.getApp(1L, otherPkg) } returns makeApp(packageName = otherPkg)
       every { context.isAppInForeground() } returns false
-      every { appInstallManager.setWaitingState(any(), any(), any(), any(), any()) } just runs
 
       val ownVersion =
         makeAppVersion(packageName = OWN_PACKAGE_NAME, versionName = "3.0", added = 9999L)
