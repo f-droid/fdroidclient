@@ -258,4 +258,12 @@
     <string name="category_group_interests">ความสนใจ</string>
     <string name="category_group_misc">อื่น ๆ</string>
     <string name="donate_title">บริจาค</string>
+    <string name="onboarding_title">ยินดีต้อนรับสู่ F-Droid</string>
+    <string name="onboarding_intro">แหล่งรวมแอปมือถือเสรีและโอเพนซอร์สที่คุณไว้วางใจได้</string>
+    <string name="onboarding_online">เราจะเตรียมแอปให้พร้อมระหว่างที่คุณตั้งค่า</string>
+    <string name="onboarding_metered_title">ดาวน์โหลดโดยใช้เน็ตมือถือ</string>
+    <string name="onboarding_metered_summary">การดึงข้อมูลแอปจะใช้เน็ตมือถือมากกว่า 10 MB</string>
+    <string name="onboarding_wifi_title">รอ Wi-Fi</string>
+    <string name="onboarding_wifi_summary">จะเริ่มเมื่อเชื่อมต่อ Wi-Fi แล้ว</string>
+    <string name="onboarding_permission_notifications_title">การแจ้งเตือน</string>
 </resources>

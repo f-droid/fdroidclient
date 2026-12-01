@@ -507,4 +507,24 @@
     <string name="pref_auto_updates_summary_immediately">Stáhnout a aktualizovat aplikace co nejdříve po obdržení aktualizace</string>
     <string name="repo_add_preview_title">Náhled repozitáře</string>
     <string name="repo_add_fetch">Načíst</string>
+    <string name="onboarding_title">Vítejte v F-Droidu</string>
+    <string name="onboarding_intro">Váš bezpečný domov pro svobodné a otevřené mobilní aplikace</string>
+    <string name="onboarding_online">Během nastavování připravíme vaše aplikace</string>
+    <string name="onboarding_metered_title">Stáhnout přes mobilní data</string>
+    <string name="onboarding_metered_summary">Stažení informací o aplikacích využije přes 10 MB mobilních dat</string>
+    <string name="onboarding_wifi_title">Počkat na Wi-Fi</string>
+    <string name="onboarding_wifi_summary">Spustí se, až budete připojeni</string>
+    <string name="onboarding_permission_summary">F-Droid potřebuje tato oprávnění pro správné fungování</string>
+    <string name="onboarding_permission_install_apps_title">Instalovat aplikace</string>
+    <string name="onboarding_permission_install_apps_summary">Vyžadováno pro instalaci a aktualizaci aplikací\nPo udělení přejděte zpět sem</string>
+    <string name="onboarding_permission_notifications_summary">Oznámí vám, když jsou dostupné aktualizace</string>
+    <string name="onboarding_permission_doze_title">Kontroly na pozadí</string>
+    <string name="onboarding_permission_doze_summary">Kontrolovat a instalovat aktualizace při zavřené aplikaci</string>
+    <string name="onboarding_button_skip">Přeskočit</string>
+    <string name="onboarding_button_finish">Dokončit</string>
+    <string name="db_closed_migrating">Migruji databázi…\n\nTato akce může chvíli trvat</string>
+    <string name="app_beta_available">Je dostupná verze %s</string>
+    <string name="app_beta_opt_in">Automaticky získávat beta aktualizace</string>
+    <string name="onboarding_permission_title">Oprávnění</string>
+    <string name="onboarding_permission_notifications_title">Oznámení</string>
 </resources>

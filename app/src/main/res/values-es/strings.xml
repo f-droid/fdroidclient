@@ -505,4 +505,24 @@
     <string name="app_details_permissions_title_runtime">Tiempo de ejecución (%d)</string>
     <string name="repo_add_preview_title">Ver una vista previa del repositorio</string>
     <string name="repo_add_fetch">Obtener</string>
+    <string name="onboarding_title">Bienvenido a F-Droid</string>
+    <string name="onboarding_intro">Tu sitio de confianza para aplicaciones móviles gratuitas y de código abierto</string>
+    <string name="onboarding_online">Nosotros nos encargaremos de preparar tus aplicaciones mientras tú realizas la configuración</string>
+    <string name="onboarding_metered_title">Descargar con datos móviles</string>
+    <string name="onboarding_metered_summary">La descarga de la información de la aplicación consumirá más de 10 MB de datos móviles</string>
+    <string name="onboarding_wifi_title">Espera a que se conecte el Wi-Fi</string>
+    <string name="onboarding_wifi_summary">Se inicia cuando estás conectado</string>
+    <string name="onboarding_permission_title">Permisos</string>
+    <string name="onboarding_permission_summary">F-Droid necesita estos permisos para funcionar correctamente</string>
+    <string name="onboarding_permission_install_apps_title">Installar aplicaciones</string>
+    <string name="onboarding_permission_install_apps_summary">Necesario para instalar y actualizar aplicaciones\nVuelve atrás una vez aprobada</string>
+    <string name="onboarding_permission_notifications_title">Notificaciones</string>
+    <string name="onboarding_permission_notifications_summary">Te avisaremos cuando haya actualizaciones disponibles</string>
+    <string name="onboarding_permission_doze_title">Verificación de antecedentes</string>
+    <string name="onboarding_permission_doze_summary">Comprobar e instalar actualizaciones mientras está cerrado</string>
+    <string name="onboarding_button_skip">Omitir por ahora</string>
+    <string name="onboarding_button_finish">Terminar</string>
+    <string name="db_closed_migrating">Migrando la base de datos…\n\nEsto puede tardar un tiempo</string>
+    <string name="app_beta_available">Versión %s disponible</string>
+    <string name="app_beta_opt_in">Recibir automáticamente actualizaciones de versiones beta</string>
 </resources>

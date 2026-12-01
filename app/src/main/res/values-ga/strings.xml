@@ -522,4 +522,24 @@
     <string name="pref_auto_app_updates_only_always">Go laethúil, fiú ar shonraí móibíleacha</string>
     <string name="pref_auto_updates_only_immediately">Chomh luath agus is féidir</string>
     <string name="pref_auto_updates_summary_immediately">Íoslódáil agus nuashonraigh aipeanna a luaithe a bhíonn nuashonrú ar fáil</string>
+    <string name="onboarding_title">Fáilte go F-Droid</string>
+    <string name="onboarding_intro">An áit iontaofa duit le haghaidh aipeanna móibíleacha saor in aisce agus foinse oscailte</string>
+    <string name="onboarding_online">Ullmhóimid do chuid aipeanna fad is a dhéanann tú an socrú</string>
+    <string name="onboarding_metered_title">Íoslódáil trí shonraí móibíleacha</string>
+    <string name="onboarding_metered_summary">Úsáidfidh aisghabháil faisnéise faoin aip níos mó ná 10 MB de shonraí móibíleacha</string>
+    <string name="onboarding_wifi_title">Fan le Wi-Fi</string>
+    <string name="onboarding_wifi_summary">Tosaíonn sé nuair a bhíonn tú ceangailte</string>
+    <string name="onboarding_permission_title">Ceadanna</string>
+    <string name="onboarding_permission_summary">Teastaíonn na ceadúnais seo ó F-Droid chun feidhmiú i gceart</string>
+    <string name="onboarding_permission_install_apps_title">Suiteáil aipeanna</string>
+    <string name="onboarding_permission_install_apps_summary">Ag teastáil chun aipeanna a shuiteáil agus a nuashonrú\nTéigh ar ais nuair a bheidh sé ceadaithe</string>
+    <string name="onboarding_permission_notifications_title">Fógraí</string>
+    <string name="onboarding_permission_notifications_summary">Cuir in iúl duit nuair a bhíonn nuashonruithe ar fáil</string>
+    <string name="onboarding_permission_doze_title">Seiceálacha cúlra</string>
+    <string name="onboarding_permission_doze_summary">Seiceáil agus suiteáil nuashonruithe agus an feidhmchlár dúnta</string>
+    <string name="onboarding_button_skip">Scipeáil go fóill</string>
+    <string name="onboarding_button_finish">Críochnaigh</string>
+    <string name="db_closed_migrating">Bunachar sonraí á aistriú…\n\nD’fhéadfadh sé seo tamall a thógáil</string>
+    <string name="app_beta_available">Leagan %s ar fáil</string>
+    <string name="app_beta_opt_in">Faigh nuashonruithe béite go huathoibríoch</string>
 </resources>

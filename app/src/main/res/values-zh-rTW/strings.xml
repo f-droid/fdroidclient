@@ -281,7 +281,7 @@
     <string name="last_updated_with_size">最後更新: %1$s (%2$s)</string>
     <string name="status_install_preparing">正在準備安裝…</string>
     <string name="whats_new_title">有什麼新事物</string>
-    <string name="donate_title">課金</string>
+    <string name="donate_title">捐款</string>
     <string name="anti_features_title">此應用程式包含負面功能</string>
     <string name="developer_contact">聯絡開發者</string>
     <string name="installed_version">已安裝版本：</string>
@@ -467,4 +467,7 @@
     <string name="app_details_permissions_title_normal">自動授予（%d）</string>
     <string name="permissions_colon">權限：%1$d</string>
     <string name="repo_add_preview_title">預覽軟體庫</string>
+    <string name="onboarding_title">歡迎來到 F-Droid</string>
+    <string name="onboarding_wifi_title">等待 Wi-Fi</string>
+    <string name="onboarding_permission_install_apps_title">安裝應用程式</string>
 </resources>

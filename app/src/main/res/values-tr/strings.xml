@@ -499,4 +499,5 @@
     <string name="pref_auto_updates_only_immediately">Mümkün olan en kısa sürede</string>
     <string name="pref_auto_updates_summary_immediately">Güncelleme geldiğinde mümkün olan en kısa sürede güncelle ve kur</string>
     <string name="last_updated_short">%1$s güncellendi</string>
+    <string name="onboarding_permission_notifications_title">Bildirimler</string>
 </resources>

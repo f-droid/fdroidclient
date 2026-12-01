@@ -488,4 +488,24 @@
     <string name="pref_auto_app_updates_only_always">모바일 데이터에서도 매일</string>
     <string name="pref_auto_updates_only_immediately">최대한 빨리</string>
     <string name="pref_auto_updates_summary_immediately">업데이트가 나오는 즉시 다운로드하고 앱 업데이트</string>
+    <string name="onboarding_title">F-Droid 사용을 환영합니다</string>
+    <string name="onboarding_intro">자유 오픈 소스 앱을 위한 믿음직한 요람</string>
+    <string name="onboarding_online">설정하시는 동안 앱을 준비해 두겠습니다</string>
+    <string name="onboarding_metered_title">모바일 데이터로 다운로드</string>
+    <string name="onboarding_metered_summary">앱 정보를 가져오면 10 MB 이상의 모바일 데이터를 사용하게 됩니다</string>
+    <string name="onboarding_wifi_title">Wi-Fi 대기</string>
+    <string name="onboarding_wifi_summary">연결하면 다운로드를 시작합니다</string>
+    <string name="onboarding_permission_title">권한</string>
+    <string name="onboarding_permission_summary">F-Droid가 제대로 동작하려면 이 권한들이 필요합니다</string>
+    <string name="onboarding_permission_install_apps_title">앱 설치</string>
+    <string name="onboarding_permission_install_apps_summary">앱을 설치하고 업데이트할 때 필요합니다\n허용하고 뒤로 돌아가세요</string>
+    <string name="onboarding_permission_notifications_title">알림</string>
+    <string name="onboarding_permission_notifications_summary">업데이트가 있으면 알립니다</string>
+    <string name="onboarding_permission_doze_title">백그라운드 확인</string>
+    <string name="onboarding_permission_doze_summary">앱이 닫혔을 때 업데이트를 확인하고 설치합니다</string>
+    <string name="onboarding_button_skip">지금은 건너뛰기</string>
+    <string name="onboarding_button_finish">마침</string>
+    <string name="db_closed_migrating">데이터베이스 이전 중…\n\n시간이 조금 걸릴 수 있습니다</string>
+    <string name="app_beta_available">버전 %s 이용 가능</string>
+    <string name="app_beta_opt_in">자동으로 베타 업데이트 받기</string>
 </resources>

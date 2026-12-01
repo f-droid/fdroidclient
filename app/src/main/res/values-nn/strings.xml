@@ -451,4 +451,5 @@
     <string name="liberapay">Liberapay</string>
     <string name="open_collective">Open Collective</string>
     <string name="taler">Taler</string>
+    <string name="onboarding_permission_notifications_title">Varslingar</string>
 </resources>

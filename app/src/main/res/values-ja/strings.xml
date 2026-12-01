@@ -495,4 +495,24 @@
     <string name="pref_auto_app_updates_only_always">モバイルデータ通信時毎日</string>
     <string name="pref_auto_updates_only_immediately">出来るだけ早く</string>
     <string name="pref_auto_updates_summary_immediately">アップデートが利用可能になったらすぐにアプリをダウンロードして更新</string>
+    <string name="onboarding_title">F-Droidへようこそ</string>
+    <string name="onboarding_intro">自由でオープンソースなモバイルアプリならお任せください</string>
+    <string name="onboarding_online">あなたのセットアップ実施中に私たちがアプリの準備をします</string>
+    <string name="onboarding_metered_title">モバイルデータ通信でダウンロード</string>
+    <string name="onboarding_metered_summary">アプリ情報を取得すると１０MB以上のモバイルデータ通信量を使います</string>
+    <string name="onboarding_wifi_title">Wi-Fiの接続待ち</string>
+    <string name="onboarding_wifi_summary">接続されると開始します</string>
+    <string name="onboarding_permission_title">権限</string>
+    <string name="onboarding_permission_summary">これらの権限がF-Droidが正しく動作するのに必要です</string>
+    <string name="onboarding_permission_install_apps_title">アプリをインストール</string>
+    <string name="onboarding_permission_install_apps_summary">アプリのインストール・更新に必要です\n承認したら前の画面へ戻ってください</string>
+    <string name="onboarding_permission_notifications_title">通知</string>
+    <string name="onboarding_permission_notifications_summary">アップデートが利用可能になったらお伝えします</string>
+    <string name="onboarding_permission_doze_title">バックグラウンドのチェック</string>
+    <string name="onboarding_permission_doze_summary">クローズ中でも更新の確認・インストールをします</string>
+    <string name="onboarding_button_skip">今はスキップ</string>
+    <string name="onboarding_button_finish">完了</string>
+    <string name="db_closed_migrating">データベースの移行しています… \n \n暫く時間がかかることがあります</string>
+    <string name="app_beta_available">バージョン %s が公開されています</string>
+    <string name="app_beta_opt_in">ベータ版を自動的に入手して適用</string>
 </resources>
