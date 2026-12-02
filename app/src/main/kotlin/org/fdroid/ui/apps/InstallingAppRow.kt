@@ -1,5 +1,6 @@
 package org.fdroid.ui.apps
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -11,8 +12,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -36,7 +39,6 @@ fun InstallingAppRow(app: InstallingAppItem, isSelected: Boolean, modifier: Modi
         modifier = Modifier.size(48.dp),
       )
     },
-    headlineContent = { Text(app.name) },
     supportingContent = {
       VersionLine(app.installState.currentVersionName, app.installState.versionName)
     },
@@ -58,7 +60,12 @@ fun InstallingAppRow(app: InstallingAppItem, isSelected: Boolean, modifier: Modi
         )
       } else {
         if (app.installState is InstallState.Downloading) {
-          CircularProgressIndicator(progress = { app.installState.progress })
+          val animatedProgress by
+            animateFloatAsState(
+              targetValue = app.installState.progress,
+              animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+            )
+          CircularProgressIndicator(progress = { animatedProgress })
         } else {
           CircularProgressIndicator()
         }
@@ -74,7 +81,9 @@ fun InstallingAppRow(app: InstallingAppItem, isSelected: Boolean, modifier: Modi
           },
       ),
     modifier = modifier,
-  )
+  ) {
+    Text(app.name)
+  }
 }
 
 @Preview

@@ -3,7 +3,6 @@ package org.fdroid.install
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.Intent.ACTION_DELETE
 import androidx.activity.result.ActivityResult
 import androidx.annotation.UiThread
 import androidx.annotation.WorkerThread
@@ -195,17 +194,19 @@ constructor(
     return result
   }
 
-  fun setWaitingState(
-    packageName: String,
-    name: String,
-    versionName: String,
-    currentVersionName: String,
-    lastUpdated: Long,
+  fun setWaitingStates(
+    packages: Map<String, InstallState.Waiting>,
   ) {
-    updateAppState(
-      packageName,
-      InstallState.Waiting(name, versionName, currentVersionName, lastUpdated),
-    )
+    apps.update { current ->
+      val newMap = current.toMutableMap()
+      packages.forEach { (packageName, waitingState) ->
+        val oldState = current[packageName]
+        if (oldState?.showProgress == true) error("$packageName was in $oldState")
+        newMap[packageName] = waitingState
+      }
+      newMap
+    }
+    onStatesUpdated()
   }
 
   @WorkerThread

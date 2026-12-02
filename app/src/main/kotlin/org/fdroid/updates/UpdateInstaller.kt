@@ -20,6 +20,7 @@ import org.fdroid.database.AppVersion
 import org.fdroid.database.FDroidDatabase
 import org.fdroid.index.RepoManager
 import org.fdroid.install.AppInstallManager
+import org.fdroid.install.InstallState
 import org.fdroid.ui.apps.AppUpdateItem
 import org.fdroid.ui.utils.isAppInForeground
 import org.fdroid.utils.IoDispatcher
@@ -87,18 +88,23 @@ constructor(
     // set all apps to "waiting for install" state, so the UI can reflect that immediately
     val queue = appsToUpdate.map { update ->
       val app = db.getAppDao().getApp(update.repoId, update.packageName)
-      appInstallManager.setWaitingState(
-        packageName = update.packageName,
-        name = app?.metadata?.name.getBestLocale(LocaleListCompat.getDefault()) ?: UNKNOWN_APP_NAME,
-        versionName = update.update.versionName,
-        currentVersionName = update.installedVersionName,
-        lastUpdated = update.update.added,
-      )
       WaitingUpdate(
         item = update,
         metadata = app?.metadata,
       )
     }
+    val waitingStates = queue.associate { update ->
+      update.item.packageName to
+        InstallState.Waiting(
+          name =
+            update.metadata?.name?.getBestLocale(LocaleListCompat.getDefault()) ?: UNKNOWN_APP_NAME,
+          versionName = update.item.update.versionName,
+          currentVersionName = update.item.installedVersionName,
+          lastUpdated = update.item.update.added,
+        )
+    }
+    appInstallManager.setWaitingStates(waitingStates)
+
     // separate the update for our own app (if present) from the rest,
     // so we can defer it until the end and do all other updates in parallel first
     val (ownAppList, otherApps) = queue.partition { it.item.packageName == context.packageName }
