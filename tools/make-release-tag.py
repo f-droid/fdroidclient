@@ -47,7 +47,7 @@ def main():
             print(f"ERROR: current version {tag.name} tag exists at {tag.commit}")
             sys.exit(1)
 
-    message = entries[current_version]
+    message = current_version + "\n\n" + entries[current_version]
     repo.create_tag(current_version, message=message, sign=True)
     print(f'Tagged current version {current_version} with changelog entry:\n\n{message}')
 
