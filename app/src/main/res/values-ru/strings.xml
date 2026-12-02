@@ -507,4 +507,24 @@
     <string name="pref_auto_app_updates_only_always">Ежедневно, даже при использовании мобильного интернета</string>
     <string name="pref_auto_updates_only_immediately">Как можно скорее</string>
     <string name="pref_auto_updates_summary_immediately">Скачивать и обновлять приложения, как только появляется обновление</string>
+    <string name="onboarding_permission_title">Разрешения</string>
+    <string name="onboarding_permission_notifications_title">Уведомления</string>
+    <string name="db_closed_migrating">Миграция базы данных…\n\nЭто может занять некоторое время</string>
+    <string name="onboarding_title">Добро пожаловать в F-Droid</string>
+    <string name="onboarding_intro">Ваш надежный источник бесплатных мобильных приложений с открытым исходным кодом</string>
+    <string name="onboarding_online">Мы подготовим ваши приложения, пока вы завершаете настройку</string>
+    <string name="onboarding_metered_title">Скачать через мобильный интернет</string>
+    <string name="onboarding_metered_summary">Загрузка информации о приложении потребует более 10 МБ мобильного трафика</string>
+    <string name="onboarding_wifi_title">Ожидать Wi-Fi</string>
+    <string name="onboarding_wifi_summary">Запустится, как только вы подключитесь</string>
+    <string name="onboarding_permission_summary">Для правильной работы F-Droid требуются следующие разрешения</string>
+    <string name="onboarding_permission_install_apps_title">Установить приложения</string>
+    <string name="onboarding_permission_install_apps_summary">Требуется для установки и обновления приложений\nПосле подтверждения вернитесь назад</string>
+    <string name="onboarding_permission_notifications_summary">Сообщать при появлении обновлений</string>
+    <string name="onboarding_permission_doze_title">Фоновая проверка</string>
+    <string name="onboarding_permission_doze_summary">Проверять и устанавливать обновления, когда приложение закрыто</string>
+    <string name="onboarding_button_skip">Пока пропустить</string>
+    <string name="onboarding_button_finish">Завершить</string>
+    <string name="app_beta_available">Доступна версия %s</string>
+    <string name="app_beta_opt_in">Автоматически получать бета-обновления</string>
 </resources>

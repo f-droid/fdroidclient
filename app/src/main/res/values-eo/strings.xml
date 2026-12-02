@@ -47,7 +47,7 @@
     <string name="bad_fingerprint">Erara fingrospuro</string>
     <string name="malformed_repo_uri">Transsaltis eraran ligilon de deponejo: %s</string>
     <string name="menu_settings">Agordoj</string>
-    <string name="menu_email">Retletero al programisto</string>
+    <string name="menu_email">Sendi retleteron</string>
     <string name="menu_changelog">Ŝanĝ-protokolo</string>
     <string name="local_repo_running">F-Droid estas preta por interŝanĝo</string>
     <string name="touch_to_configure_local_repo">Tuŝu por rigardi detalojn kaj permesi al aliaj interŝanĝi viajn aplikaĵojn.</string>
@@ -494,4 +494,24 @@
     <string name="pref_auto_app_updates_only_always">Ĉiutage eĉ per ĉeltelefona konekto</string>
     <string name="pref_auto_updates_only_immediately">Kiel eble plej frue</string>
     <string name="pref_auto_updates_summary_immediately">Elŝutas kaj ĝisdatigas aplikaĵojn tuj post eldono de ĝisdatigo</string>
+    <string name="onboarding_title">Bonvenon al F-Droid</string>
+    <string name="onboarding_intro">Via fidinda hejmo de liberaj kaj malfermkodaj poŝtelefonaj aplikaĵoj</string>
+    <string name="onboarding_online">Ni preparos viajn aplikaĵojn, dum kiam vi okupiĝos pri agordaro</string>
+    <string name="onboarding_metered_title">Elŝuti per ĉeltelefona konekto</string>
+    <string name="onboarding_metered_summary">Elŝuto de informoj pri aplikaĵoj uzos pli ol 10 MB de datumoj per ĉeltelefona konekto</string>
+    <string name="onboarding_wifi_title">Atendi por vifio</string>
+    <string name="onboarding_wifi_summary">Komencos post konekti kun sendrata reto</string>
+    <string name="onboarding_permission_title">Permesoj</string>
+    <string name="onboarding_permission_summary">F-Droid postulas la jenajn permesojn por funkcii ĝuste:</string>
+    <string name="onboarding_permission_install_apps_title">Instali aplikaĵojn</string>
+    <string name="onboarding_permission_install_apps_summary">Necesa por instali kaj ĝisdatigi aplikaĵojn\nPor navigi reen post konfirmi</string>
+    <string name="onboarding_permission_notifications_title">Sciigoj</string>
+    <string name="onboarding_permission_notifications_summary">Pro sciigi vin pri disponeblaj ĝisdatigoj</string>
+    <string name="onboarding_permission_doze_title">Fonaj kontroloj</string>
+    <string name="onboarding_permission_doze_summary">Por kontroli pri kaj instali ĝisdatigojn kiam fermita</string>
+    <string name="onboarding_button_skip">Preterpasi nun</string>
+    <string name="onboarding_button_finish">Fini</string>
+    <string name="db_closed_migrating">Migrado de datumbazo…\n\nTio ĉi povas okupi iom da tempo.</string>
+    <string name="app_beta_available">Versio %s estas disponebla</string>
+    <string name="app_beta_opt_in">Aŭtomate ĝisdatigi al beta-versioj</string>
 </resources>

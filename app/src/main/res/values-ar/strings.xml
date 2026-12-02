@@ -526,4 +526,15 @@ W    <string name="status_downloading">ينزل بسرعة %s/ث</string>
     <string name="pref_auto_app_updates_only_always">يوميًا حتى عند استخدام بيانات الجوّال</string>
     <string name="pref_auto_updates_only_immediately">في أقرب وقت ممكن</string>
     <string name="pref_auto_updates_summary_immediately">نزّل التطبيقات وحدّثها فور توفر أي تحديث</string>
+    <string name="onboarding_metered_title">تنزيل باستخدام بيانات الهاتف</string>
+    <string name="onboarding_permission_title">الصلاحيات</string>
+    <string name="onboarding_title">اهلا بك في إف-درويد</string>
+    <string name="onboarding_permission_summary">إف-درويد يحتاج هذه الصلاحيات ليعمل بشكل ملائم</string>
+    <string name="onboarding_permission_notifications_title">الاشعارات</string>
+    <string name="onboarding_permission_notifications_summary">تخبرك عند توفر تحديثات</string>
+    <string name="onboarding_intro">مقصدك الموثوق لتطبيقات الجوال المجانية ومفتوحة المصدر</string>
+    <string name="onboarding_online">ستصبح تطبيقاتك جاهزة ريثما يجري الإعداد</string>
+    <string name="onboarding_metered_summary">إن تنزيل معلومات التطبيق سيستهلك أكثر من 10 ميجا بايت من بيانات الهاتف</string>
+    <string name="onboarding_wifi_title">في انتظار الواي فاي</string>
+    <string name="onboarding_wifi_summary">سيبدأ حالما تكون متصلا</string>
 </resources>

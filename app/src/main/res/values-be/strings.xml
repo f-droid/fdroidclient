@@ -474,4 +474,5 @@
     <string name="taler">Талер</string>
     <string name="panic_hide_warning_title">Запомніць як аднавіць</string>
     <string name="panic_hide_warning_message">У трывожнай сітуацыі будзе паказана назва і значок Калькулятара для гэтай праграмы на дамашнім экране і ў меню праграм. Выкарыстоўвайце налады значка праграмы каб аднавіць стандартны значок і назву.\n\nЗаўвага: Паведамленні будуць заўсёды выкарыстоўваць стандартны значок і назву.</string>
+    <string name="onboarding_title">Вітаем у F-Droid</string>
 </resources>

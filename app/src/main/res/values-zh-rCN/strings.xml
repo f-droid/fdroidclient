@@ -491,4 +491,24 @@
     <string name="pref_auto_app_updates_only_always">每天更新（即使用手机流量）</string>
     <string name="pref_auto_updates_only_immediately">尽可能快</string>
     <string name="pref_auto_updates_summary_immediately">一有更新就下载和更新应用</string>
+    <string name="onboarding_title">欢迎来到 F-Droid</string>
+    <string name="onboarding_intro">您信赖的自由和开源移动应用之家</string>
+    <string name="onboarding_online">当您进行设置时，我们会准备好您的应用</string>
+    <string name="onboarding_metered_title">用手机流量下载</string>
+    <string name="onboarding_metered_summary">获取应用信息会使用超过 10 MB 的手机流量</string>
+    <string name="onboarding_wifi_title">等待 Wi-Fi</string>
+    <string name="onboarding_wifi_summary">当您连上 Wi-Fi 时开始</string>
+    <string name="onboarding_permission_title">权限</string>
+    <string name="onboarding_permission_summary">F-Droid 正常运作需要这些权限</string>
+    <string name="onboarding_permission_install_apps_title">安装应用</string>
+    <string name="onboarding_permission_install_apps_summary">安装和更新应用所必需\n同意后返回</string>
+    <string name="onboarding_permission_notifications_title">通知</string>
+    <string name="onboarding_permission_notifications_summary">更新可用时告知您</string>
+    <string name="onboarding_permission_doze_title">后台检查</string>
+    <string name="onboarding_permission_doze_summary">应用关闭时检查和安装更新</string>
+    <string name="onboarding_button_skip">暂时跳过</string>
+    <string name="onboarding_button_finish">完毕</string>
+    <string name="db_closed_migrating">正在迁移数据库…\n\n这可能需要一些时间</string>
+    <string name="app_beta_available">%s 版可用</string>
+    <string name="app_beta_opt_in">自动获取测试版更新</string>
 </resources>

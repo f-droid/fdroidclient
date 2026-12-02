@@ -498,4 +498,24 @@
     <string name="pref_auto_app_updates_only_always">Kord päevas ka mobiilse andmesidega</string>
     <string name="pref_auto_updates_only_immediately">Niipea, kui võimalik</string>
     <string name="pref_auto_updates_summary_immediately">Laadi uuendused alla ja paigalda nad niipea, kui see võimalik on</string>
+    <string name="onboarding_title">Tere tulemast, see on F-Droid</string>
+    <string name="onboarding_intro">Sinu usaldusväärne allikas vabade ja avatud lähtekoodiga rakenduste jaoks</string>
+    <string name="onboarding_online">Kuni sa seadistad, sätime rakendused valmis</string>
+    <string name="onboarding_metered_title">Laadi alla mobiilse andmeside võrgus</string>
+    <string name="onboarding_metered_summary">Rakenduste teabe laadimine kasutab enam, kui 10 MB mobiilse andmeside mahtu</string>
+    <string name="onboarding_wifi_title">Oota WiFi-võrgu ühendamist</string>
+    <string name="onboarding_wifi_summary">Käivitub, kui lood ühenduse</string>
+    <string name="onboarding_permission_summary">F-Droid vajab korrektseks toimimiseks neid õigusi</string>
+    <string name="onboarding_permission_install_apps_title">Rakenduste paigaldamine</string>
+    <string name="onboarding_permission_install_apps_summary">Vajalik rakenduste paigaldamiseks ja uuendamiseks\nKui oled selle loa andnud, siis liigu siia tagasi</string>
+    <string name="onboarding_permission_notifications_summary">Saad märguande, kui uuendused on saadaval</string>
+    <string name="onboarding_permission_doze_title">Õigus taustal töötamiseks</string>
+    <string name="onboarding_permission_doze_summary">Uuenduste olemasolu kontroll ja paigaldamine toimib taustal</string>
+    <string name="onboarding_button_skip">Jäta hetkel vahele</string>
+    <string name="onboarding_button_finish">Lõpeta</string>
+    <string name="db_closed_migrating">Andmebaas on kolimisel…\n\nSelleks võib kuluda natuke aega</string>
+    <string name="app_beta_available">Saadaval on versioon %s</string>
+    <string name="app_beta_opt_in">Laadi beetaversioonide uuendused automaatselt</string>
+    <string name="onboarding_permission_title">Õigused</string>
+    <string name="onboarding_permission_notifications_title">Teavitused</string>
 </resources>

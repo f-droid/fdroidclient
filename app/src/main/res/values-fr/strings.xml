@@ -503,4 +503,24 @@
     <string name="pref_auto_app_updates_only_always">Tous les jours même sur données cellulaires</string>
     <string name="pref_auto_updates_only_immediately">Dès que possible</string>
     <string name="pref_auto_updates_summary_immediately">Télécharge et met à jour les applis dès qu\'une mise à jour est disponible</string>
+    <string name="onboarding_title">Bienvenue dans F-Droid</string>
+    <string name="onboarding_intro">Votre plateforme de confiance pour les applications mobiles libres et open source</string>
+    <string name="onboarding_online">Nous préparons vos applis pendant que vous terminez la configuration</string>
+    <string name="onboarding_metered_title">Télécharger avec les données cellulaires</string>
+    <string name="onboarding_metered_summary">Récupérer les informations des applis va utiliser plus de 10 Mo de données cellulaires</string>
+    <string name="onboarding_wifi_title">Attendre le Wi-Fi</string>
+    <string name="onboarding_wifi_summary">Démarrer quand vous êtes connecté</string>
+    <string name="onboarding_permission_title">Autorisations</string>
+    <string name="onboarding_permission_summary">F-Droid a besoin de ces autorisations pour fonctionner correctement</string>
+    <string name="onboarding_permission_install_apps_title">Installer des applis</string>
+    <string name="onboarding_permission_install_apps_summary">Nécessaire pour installer et mettre à jour les applis\nRetournez ici une fois approuvé</string>
+    <string name="onboarding_permission_notifications_title">Notifications</string>
+    <string name="onboarding_permission_notifications_summary">Vous prévenir quand des mises à jour sont disponible</string>
+    <string name="onboarding_permission_doze_title">Vérifications en arrière-plan</string>
+    <string name="onboarding_permission_doze_summary">Vérifier et installer des mises à jour quand l\'appli est fermée</string>
+    <string name="onboarding_button_skip">Passer pour le moment</string>
+    <string name="onboarding_button_finish">Terminer</string>
+    <string name="db_closed_migrating">Migration de la base de données...\n\nCela peut prendre un peu de temps</string>
+    <string name="app_beta_opt_in">Obtenir des mises à jour bêta automatiquement</string>
+    <string name="app_beta_available">Version %s disponible</string>
 </resources>

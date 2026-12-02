@@ -518,4 +518,24 @@
     <string name="pref_auto_app_updates_only_always">Codziennie nawet na danych mobilnych</string>
     <string name="pref_auto_updates_only_immediately">Jak najszybciej</string>
     <string name="pref_auto_updates_summary_immediately">Pobieraj i aktualizuj aplikacje, gdy tylko aktualizacje są dostępne</string>
+    <string name="db_closed_migrating">Migrowanie bazy danych…\n\nMoże to zająć trochę czasu</string>
+    <string name="onboarding_title">Witaj w F-Droid</string>
+    <string name="onboarding_intro">Twój zaufany dom dla wolnych i otwartoźródłowych aplikacji mobilnych</string>
+    <string name="onboarding_online">Przygotujemy Twoje aplikacje, podczas gdy Ty zajmiesz się konfiguracją</string>
+    <string name="onboarding_metered_title">Pobieraj na danych mobilnych</string>
+    <string name="onboarding_metered_summary">Pobieranie informacji o aplikacjach zużyje ponad 10 MB danych mobilnych</string>
+    <string name="onboarding_wifi_title">Czekaj na Wi-Fi</string>
+    <string name="onboarding_wifi_summary">Rozpoczynaj po połączeniu</string>
+    <string name="onboarding_permission_title">Uprawnienia</string>
+    <string name="onboarding_permission_summary">F-Droid potrzebuje tych uprawnień, aby działać prawidłowo</string>
+    <string name="onboarding_permission_install_apps_title">Instaluj aplikacje</string>
+    <string name="onboarding_permission_install_apps_summary">Wymagane do instalowania i aktualizowania aplikacji\nNawiguj wstecz po zatwierdzeniu</string>
+    <string name="onboarding_permission_notifications_title">Powiadomienia</string>
+    <string name="onboarding_permission_notifications_summary">Powiadamiaj o dostępności aktualizacji</string>
+    <string name="onboarding_permission_doze_title">Sprawdzania w tle</string>
+    <string name="onboarding_permission_doze_summary">Sprawdzaj i instaluj aktualizacje po zamknięciu</string>
+    <string name="onboarding_button_skip">Pomiń na razie</string>
+    <string name="onboarding_button_finish">Zakończ</string>
+    <string name="app_beta_available">Dostępna wersja %s</string>
+    <string name="app_beta_opt_in">Uzyskuj aktualizacje wersji beta automatycznie</string>
 </resources>
