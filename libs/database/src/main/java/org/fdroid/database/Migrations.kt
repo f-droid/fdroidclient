@@ -41,7 +41,6 @@ internal class MultiRepoMigration : AutoMigrationSpec {
       .use { cursor ->
         while (cursor.moveToNext()) {
           val repo = getRepo(cursor)
-          log.error { repo.toString() }
           if (repo.isArchive() && repo.certificate != null) {
             if (archiveMap.containsKey(repo.certificate)) {
               log.error { "More than two repos with certificate of ${repo.address}" }
