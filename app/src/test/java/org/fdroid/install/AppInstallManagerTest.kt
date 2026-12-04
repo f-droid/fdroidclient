@@ -226,15 +226,18 @@ internal class AppInstallManagerTest {
   @Test
   fun `install with null appMetadata or repo clears Waiting state and stops service`() =
     runBlocking {
-      appInstallManager.setWaitingStates(
-        mapOf(
-          packageName to
-            InstallState.Waiting(
-              name = "Example App",
-              versionName = "1.0",
-              currentVersionName = "0.9",
-              lastUpdated = 1234L,
-            ),
+      assertEquals(
+        setOf(packageName),
+        appInstallManager.setWaitingStates(
+          mapOf(
+            packageName to
+              InstallState.Waiting(
+                name = "Example App",
+                versionName = "1.0",
+                currentVersionName = "0.9",
+                lastUpdated = 1234L,
+              ),
+          ),
         ),
       )
 
@@ -394,15 +397,18 @@ internal class AppInstallManagerTest {
   fun `requestPreApprovalConfirmation returns null when state is not PreApprovalConfirmationNeeded`() =
     runBlocking {
       // put the app into a Waiting state instead of PreApprovalConfirmationNeeded
-      appInstallManager.setWaitingStates(
-        mapOf(
-          packageName to
-            InstallState.Waiting(
-              name = "Example App",
-              versionName = "1.0",
-              currentVersionName = installedVersionName,
-              lastUpdated = 1234L,
-            ),
+      assertEquals(
+        setOf(packageName),
+        appInstallManager.setWaitingStates(
+          mapOf(
+            packageName to
+              InstallState.Waiting(
+                name = "Example App",
+                versionName = "1.0",
+                currentVersionName = installedVersionName,
+                lastUpdated = 1234L,
+              ),
+          ),
         ),
       )
       val fakeConfirmationState =
@@ -492,15 +498,18 @@ internal class AppInstallManagerTest {
   @Test
   fun `requestUserConfirmation returns null when current state is not confirmation`() =
     runBlocking {
-      appInstallManager.setWaitingStates(
-        mapOf(
-          packageName to
-            InstallState.Waiting(
-              name = "Example App",
-              versionName = "1.0",
-              currentVersionName = "0.9",
-              lastUpdated = 1234L,
-            ),
+      assertEquals(
+        setOf(packageName),
+        appInstallManager.setWaitingStates(
+          mapOf(
+            packageName to
+              InstallState.Waiting(
+                name = "Example App",
+                versionName = "1.0",
+                currentVersionName = "0.9",
+                lastUpdated = 1234L,
+              ),
+          ),
         ),
       )
 
@@ -597,16 +606,85 @@ internal class AppInstallManagerTest {
     }
 
   @Test
+  fun `setWaitingStates returns only packages moved to waiting`(): Unit = runBlocking {
+    val waiting = InstallState.Waiting("Example App", "1.0", "0.9", 1234L)
+    val previouslyWaiting = "com.example.waiting"
+    val inProgress = "com.example.inprogress"
+    val terminal = "com.example.terminal"
+    val newPackage = "com.example.new"
+    val replacement = waiting.copy(versionName = "2.0")
+
+    assertEquals(emptySet(), appInstallManager.setWaitingStates(emptyMap()))
+    assertEquals(
+      setOf(previouslyWaiting),
+      appInstallManager.setWaitingStates(mapOf(previouslyWaiting to waiting)),
+    )
+    // set terminal app to InstallState.UserAborted state
+    appInstallManager.onUninstallResult(
+      terminal,
+      "Example App",
+      ActivityResult(Activity.RESULT_CANCELED, null),
+    )
+    coEvery {
+      sessionInstallManager.requestPreapproval(any(), any(), any(), any(), any())
+    } coAnswers
+      {
+        delay(30.seconds)
+        PreApprovalResult.NotSupported
+      }
+    val installJob = scope.async {
+      appInstallManager.install(
+        packageName = inProgress,
+        appMetadata = appMetadata.copy(packageName = inProgress),
+        version = version,
+        currentVersionName = installedVersionName,
+        repo = repo,
+        iconModel = null,
+        canAskPreApprovalNow = false,
+      )
+    }
+    val originalInProgressState = appInstallManager.getAppFlow(inProgress).first()
+    assertTrue(originalInProgressState.showProgress)
+
+    // only apps not in progress get returned from setWaitingStates
+    assertEquals(
+      setOf(terminal, newPackage),
+      appInstallManager.setWaitingStates(
+        mapOf(
+          previouslyWaiting to replacement,
+          inProgress to replacement,
+          terminal to replacement,
+          newPackage to replacement,
+        ),
+      ),
+    )
+    assertEquals(waiting, appInstallManager.getAppFlow(previouslyWaiting).first())
+    assertEquals(originalInProgressState, appInstallManager.getAppFlow(inProgress).first())
+    assertEquals(replacement, appInstallManager.getAppFlow(terminal).first())
+    assertEquals(replacement, appInstallManager.getAppFlow(newPackage).first())
+    assertEquals(
+      emptySet(),
+      appInstallManager.setWaitingStates(mapOf(previouslyWaiting to replacement)),
+    )
+
+    appInstallManager.cancel(inProgress)
+    installJob.await()
+  }
+
+  @Test
   fun `cleanUp keeps in-progress states and removes terminal states`() = runBlocking {
-    appInstallManager.setWaitingStates(
-      mapOf(
-        packageName to
-          InstallState.Waiting(
-            name = "Example App",
-            versionName = "1.0",
-            currentVersionName = "0.9",
-            lastUpdated = 1234L,
-          ),
+    assertEquals(
+      setOf(packageName),
+      appInstallManager.setWaitingStates(
+        mapOf(
+          packageName to
+            InstallState.Waiting(
+              name = "Example App",
+              versionName = "1.0",
+              currentVersionName = "0.9",
+              lastUpdated = 1234L,
+            ),
+        ),
       ),
     )
     // waiting is in-progress, so cleanup must not remove it
@@ -681,15 +759,18 @@ internal class AppInstallManagerTest {
   @Test
   fun `cancel transitions Waiting state to UserAborted when no active job exists`() = runBlocking {
     // Waiting states are deferred install placeholders and create no job
-    appInstallManager.setWaitingStates(
-      mapOf(
-        packageName to
-          InstallState.Waiting(
-            name = "Example App",
-            versionName = "1.0",
-            currentVersionName = "0.9",
-            lastUpdated = 1234L,
-          ),
+    assertEquals(
+      setOf(packageName),
+      appInstallManager.setWaitingStates(
+        mapOf(
+          packageName to
+            InstallState.Waiting(
+              name = "Example App",
+              versionName = "1.0",
+              currentVersionName = "0.9",
+              lastUpdated = 1234L,
+            ),
+        ),
       ),
     )
     assertIs<InstallState.Waiting>(appInstallManager.getAppFlow(packageName).first())
@@ -729,15 +810,18 @@ internal class AppInstallManagerTest {
       }
 
       // Put our own app into Waiting state (simulating UpdateInstaller deferring it)
-      appInstallManager.setWaitingStates(
-        mapOf(
-          packageName to
-            InstallState.Waiting(
-              name = "Example App",
-              versionName = "1.0",
-              currentVersionName = "0.9",
-              lastUpdated = 1234L,
-            ),
+      assertEquals(
+        setOf(packageName),
+        appInstallManager.setWaitingStates(
+          mapOf(
+            packageName to
+              InstallState.Waiting(
+                name = "Example App",
+                versionName = "1.0",
+                currentVersionName = "0.9",
+                lastUpdated = 1234L,
+              ),
+          ),
         ),
       )
 

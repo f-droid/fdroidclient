@@ -80,7 +80,8 @@ constructor(
       // If the coroutine was canceled or an exception occurred before install() was called,
       // ensure the Waiting state is cleared so the apps don't get stuck.
       // cancel() is a no-op if own app completed installed and is no longer in Waiting.
-      appsToUpdate.forEach { appInstallManager.cancel(it.packageName) }
+      queue.updates.forEach { appInstallManager.cancel(it.item.packageName) }
+      queue.ownAppUpdate?.let { appInstallManager.cancel(it.item.packageName) }
     }
   }
 
@@ -103,11 +104,17 @@ constructor(
           lastUpdated = update.item.update.added,
         )
     }
-    appInstallManager.setWaitingStates(waitingStates)
+    // some apps may already be updating,
+    // so we only set the waiting state for those that are not already in progress
+    // and only trigger a new updater run for those
+    val acceptedPackageNames = appInstallManager.setWaitingStates(waitingStates)
 
     // separate the update for our own app (if present) from the rest,
     // so we can defer it until the end and do all other updates in parallel first
-    val (ownAppList, otherApps) = queue.partition { it.item.packageName == context.packageName }
+    val (ownAppList, otherApps) =
+      queue
+        .filter { it.item.packageName in acceptedPackageNames }
+        .partition { it.item.packageName == context.packageName }
 
     return UpdateQueue(
       ownAppUpdate = ownAppList.firstOrNull(),
