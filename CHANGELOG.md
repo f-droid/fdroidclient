@@ -1,3 +1,8 @@
+### 2.1.0-alpha1 (2026-12-09)
+
+* Fix install notification crash on Android 7.1.1
+* Fix 'update all' crash introduced in last alpha
+
 ### 2.1.0-alpha0 (2026-11-27)
 
 * Pull to refresh in My Apps (replaced menu item)
