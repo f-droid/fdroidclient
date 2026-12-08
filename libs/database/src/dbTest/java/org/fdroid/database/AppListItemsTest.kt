@@ -821,6 +821,8 @@ internal class AppListItemsTest : AppTest() {
   private fun assertEquals(expected: MetadataV2, actual: AppListItem) {
     assertEquals(expected.name.getBestLocale(locales), actual.name)
     assertEquals(expected.summary.getBestLocale(locales), actual.summary)
+    assertEquals(expected.name, actual.internalName)
+    assertEquals(expected.summary, actual.internalSummary)
     assertEquals(expected.icon.getBestLocale(locales), actual.getIcon(locales))
   }
 }
