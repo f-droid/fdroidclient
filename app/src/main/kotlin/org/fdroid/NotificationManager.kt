@@ -165,10 +165,14 @@ constructor(@param:ApplicationContext private val context: Context) {
         .setSmallIcon(R.drawable.ic_notification)
         .setCategory(CATEGORY_SERVICE)
         .setContentTitle(state.getTitle(context))
-        .setStyle(BigTextStyle().bigText(state.getBigText(context)))
         .setContentIntent(pi)
         .setOngoing(state.isInstallingSomeApp)
         .apply {
+          // Android 7.1.1 seems to have a bug with empty bigText, so we only set it if non-empty
+          val bigText = state.getBigText(context)
+          if (bigText.isNotEmpty()) {
+            setStyle(BigTextStyle().bigText(bigText))
+          }
           if (state.isInstallingSomeApp) {
             setProgress(100, state.percent ?: 0, state.percent == null)
           }
