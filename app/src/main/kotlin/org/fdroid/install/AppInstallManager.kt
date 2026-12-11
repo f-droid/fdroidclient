@@ -194,19 +194,31 @@ constructor(
     return result
   }
 
+  /**
+   * Sets the given [packages] to [InstallState.Waiting] state. This is used to indicate that an
+   * installation is pending for these apps.
+   *
+   * @return a set of package names that were updated to [InstallState.Waiting] state. If a package
+   *   was already in progress, it will be ignored and will not be included in the returned set.
+   */
   fun setWaitingStates(
     packages: Map<String, InstallState.Waiting>,
-  ) {
+  ): Set<String> {
+    val updatedPackageNames = mutableSetOf<String>()
     apps.update { current ->
       val newMap = current.toMutableMap()
+      updatedPackageNames.clear()
       packages.forEach { (packageName, waitingState) ->
         val oldState = current[packageName]
-        if (oldState?.showProgress == true) error("$packageName was in $oldState")
-        newMap[packageName] = waitingState
+        if (oldState == null || !oldState.showProgress) {
+          newMap[packageName] = waitingState
+          updatedPackageNames.add(packageName)
+        }
       }
       newMap
     }
     onStatesUpdated()
+    return updatedPackageNames
   }
 
   @WorkerThread

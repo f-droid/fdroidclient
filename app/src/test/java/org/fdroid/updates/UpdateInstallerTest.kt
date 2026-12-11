@@ -2,6 +2,7 @@ package org.fdroid.updates
 
 import android.content.Context
 import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+import io.mockk.clearMocks
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.coVerifyOrder
@@ -59,7 +60,10 @@ internal class UpdateInstallerTest {
     every { context.packageName } returns OWN_PACKAGE_NAME
     every { db.getAppDao() } returns appDao
     every { appInstallManager.cancel(any()) } just runs
-    every { appInstallManager.setWaitingStates(any()) } just runs
+    every { appInstallManager.setWaitingStates(any()) } answers
+      {
+        firstArg<Map<String, InstallState.Waiting>>().keys
+      }
   }
 
   private fun createUpdateInstaller(): UpdateInstaller {
@@ -212,6 +216,47 @@ internal class UpdateInstallerTest {
       appInstallManager.setWaitingStates(
         match { states -> states.keys == setOf(OWN_PACKAGE_NAME, otherPkg) },
       )
+    }
+  }
+
+  @Test
+  fun `updateAll installs and cancels only accepted packages`() = testScope.runTest {
+    val acceptedOther = "com.example.accepted"
+    val rejectedOther = "com.example.rejected"
+    val packages = setOf(OWN_PACKAGE_NAME, acceptedOther, rejectedOther)
+    val updates = packages.map { makeAppUpdateItem(packageName = it) }
+    val packageManager = context.packageManager
+    every { repoManager.getRepository(1L) } returns makeRepository()
+    packages.forEach { packageName ->
+      every { appDao.getApp(1L, packageName) } returns makeApp(packageName = packageName)
+    }
+    every { context.isAppInForeground() } returns true
+    coEvery { appInstallManager.install(any(), any(), any(), any(), any(), any(), any()) } returns
+      mockk()
+
+    for (accepted in listOf(setOf(acceptedOther), setOf(OWN_PACKAGE_NAME), emptySet())) {
+      every { appInstallManager.setWaitingStates(any()) } returns accepted
+      createUpdateInstaller().updateAll(updates, canAskPreApprovalNow = false)
+      advanceUntilIdle()
+
+      verify(exactly = 1) { appInstallManager.setWaitingStates(match { it.keys == packages }) }
+      packages.forEach { packageName ->
+        val expectedCalls = if (packageName in accepted) 1 else 0
+        coVerify(exactly = expectedCalls) {
+          appInstallManager.install(packageName, any(), any(), any(), any(), any(), any())
+        }
+        verify(exactly = expectedCalls) { appInstallManager.cancel(packageName) }
+      }
+      verify(exactly = if (OWN_PACKAGE_NAME in accepted) 1 else 0) {
+        packageManager.setComponentEnabledSetting(
+          any(),
+          COMPONENT_ENABLED_STATE_ENABLED,
+          any(),
+        )
+      }
+      // need to clear mocks for next loop to reset verification counts
+      clearMocks(appInstallManager, answers = false)
+      clearMocks(packageManager, answers = false)
     }
   }
 
