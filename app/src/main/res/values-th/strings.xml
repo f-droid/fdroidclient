@@ -266,4 +266,9 @@
     <string name="onboarding_wifi_title">รอ Wi-Fi</string>
     <string name="onboarding_wifi_summary">จะเริ่มเมื่อเชื่อมต่อ Wi-Fi แล้ว</string>
     <string name="onboarding_permission_notifications_title">การแจ้งเตือน</string>
+    <string name="onboarding_permission_summary">F-Droid จำเป็นต้องได้รับสิทธิ์เหล่านี้เพื่อให้ทำงานได้อย่างถูกต้อง</string>
+    <string name="onboarding_permission_doze_summary">ตรวจสอบและติดตั้งการอัปเดตขณะที่ปิดเครื่องอยู่</string>
+    <string name="first_start_metered">You\'re on mobile data and more than 10 MB will be downloaded. Tap Fetch repositories to start anyway.</string>
+    <string name="my_apps_ignore_dialog_text">ปัญหาเกี่ยวกับ \"%1$s\" เวอร์ชันนี้จะถูกละเลย</string>
+    <string name="sort_by_latest">เรียงตามการอัปเดตล่าสุด</string>
 </resources>

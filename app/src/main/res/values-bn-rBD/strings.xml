@@ -287,4 +287,21 @@
     <string name="auto_update_time_past">শর্তাবলি পূরণ হলে পরবর্তী আপডেট দেওয়া হবে</string>
     <string name="crash_dialog_title_old">F-Droid ক্র্যাশ করেছিল</string>
     <string name="crash_report_text">একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। এর জন্য আপনি দায়ী নন। সমস্যাটি সমাধানে সহায়তা করার জন্য আপনি কি আমাদের ইমেইলের মাধ্যমে বিস্তারিত জানাতে চান?</string>
+    <string name="onboarding_intro">আপনার ফ্রি এবং ওপেন-সোর্স মোবাইল অ্যাপসমূহের বিশ্বস্ত ঠিকানা</string>
+    <string name="onboarding_title">এফ-ড্রয়েডে আপনাকে স্বাগতম</string>
+    <string name="onboarding_online">সেটআপের পূর্বে আমরা আপনার অ্যাপস প্রস্তুত করে ফেলবো</string>
+    <string name="onboarding_metered_title">মোবাইল ডাটার মাধ্যমে ডাউনলোড করুন</string>
+    <string name="onboarding_metered_summary">অ্যাপের তথ্য সংগ্রহ করতে ১০ এমবির অধিক ডাটা খরচ হবে</string>
+    <string name="onboarding_wifi_title">ওয়াই-ফাই এর জন্য অপেক্ষা করুন</string>
+    <string name="onboarding_wifi_summary">আপনার সংযোগ স্থাপনের পর শুরু হবে</string>
+    <string name="onboarding_permission_install_apps_title">ইন্সটল অ্যাপস</string>
+    <string name="onboarding_permission_title">অনুমতিসমূহ</string>
+    <string name="onboarding_permission_summary">যথাযথ কার্যকারিতার জন্য এফ-ড্রেয়েডের এই অনুমতিগুলো প্রয়োজন</string>
+    <string name="onboarding_permission_install_apps_summary">অ্যাপস ইনস্টল ও আপডেটের জন্যে প্রয়োজন\nঅনুমোদনের পর ফেরত আসুন</string>
+    <string name="onboarding_permission_notifications_title">বিজ্ঞপ্তিসমূহ</string>
+    <string name="onboarding_permission_notifications_summary">আপডেট লভ্য হলে আপানাকে জানানো</string>
+    <string name="onboarding_button_finish">শেষ করুন</string>
+    <string name="onboarding_button_skip">আপাতত এড়িয়ে যান</string>
+    <string name="onboarding_permission_doze_title">ব্যাকগ্রাউন্ড যাচাইকরণ</string>
+    <string name="db_closed_migrating">ডেটাবেস স্থানান্তর করা হচ্ছে ...\n\nকিছুক্ষণ সময় লাগতে পারে</string>
 </resources>

@@ -18,7 +18,7 @@
     <string name="cancel">Annuleren</string>
     <string name="malformed_repo_uri">Misvormde pakket­bron-URI wordt genegeerd: %s</string>
     <string name="menu_search">Zoeken</string>
-    <string name="menu_add_repo">Nieuwe pakket­bron</string>
+    <string name="menu_add_repo">Nieuwe repository</string>
     <string name="menu_share">Delen</string>
     <string name="menu_install">Installeren</string>
     <string name="menu_uninstall">Verwijderen</string>
@@ -117,14 +117,14 @@
     <string name="by_author_format">door %s</string>
     <string name="privacy">Privacy</string>
     <string name="preventScreenshots_title">Schermafdrukken voorkomen</string>
-    <string name="preventScreenshots_summary">Blokkeer het maken van schermafdrukken en verberg app inhoud in het recente apps overzicht</string>
+    <string name="preventScreenshots_summary">Blokkeer het maken van schermafdrukken en verberg appinhoud in het recente apps-overzicht</string>
     <string name="panic_app_setting_title">Paniekknop app</string>
     <string name="panic_app_setting_summary">Geen app ingesteld</string>
     <string name="panic_app_setting_none">Geen</string>
     <string name="panic_app_dialog_title">Bevestig paniek app</string>
     <string name="panic_app_dialog_message">Weet u zeker dat u %1$s wilt toestaan om destructieve paniekknop maatregelen te activeren?</string>
     <string name="allow">Toestaan</string>
-    <string name="panic_settings">Instellingen paniek­knop</string>
+    <string name="panic_settings">Instellingen paniekknop</string>
     <string name="panic_settings_summary">Te nemen maatregelen in noodgevallen</string>
     <string name="panic_exit_title">App afsluiten</string>
     <string name="panic_exit_summary">Deze app zal afgesloten worden</string>
@@ -193,11 +193,11 @@
     <string name="swap_banner_message">Om apps uit te wisselen zet wifi aan en maak beiden een verbinding met hetzelfde netwerk.</string>
     <string name="paste">Plakken</string>PluralsCandidate
 
-    <string name="ipfsgw_title">IPFS gateways</string>
-    <string name="ipfsgw_add_title">IPFS gateway toevoegen</string>
+    <string name="ipfsgw_title">IPFS-gateways</string>
+    <string name="ipfsgw_add_title">IPFS-gateway toevoegen</string>
     <string name="ipfsgw_add_add">Toevoegen</string>
-    <string name="ipfsgw_caption_official_gateways">Officiële IPFS gateways</string>
-    <string name="ipfsgw_explainer">Download apps van IPFS-web-eindpunten. (Werkt alleen voor F-Droid-pakket­bronnen met IPFS-ondersteuning.)</string>
+    <string name="ipfsgw_caption_official_gateways">Officiële IPFS-gateways</string>
+    <string name="ipfsgw_explainer">Download apps van IPFS-webeindpunten. (Werkt alleen voor F-Droid-pakketbronnen met IPFS-ondersteuning.)</string>
     <string name="app_details_repository">Pakket­bron</string>
     <string name="repo_error_adding_archive">Archief-pakket­bronnen kunnen niet direct worden toegevoegd. Druk op de pakket­bron in de lijst en schakel hier het archief in.</string>
     <string name="repo_list_info_title">Lijst met pakket­bronnen</string>
@@ -206,8 +206,8 @@
     <string name="app_details_repository_expand">Lijst met pakket­bronnen uitklappen</string>
     <string name="repositories_last_update_never">nooit</string>
     <string name="useDnsCache">DNS-cache gebruiken</string>
-    <string name="useDnsCacheSummary">Gebruik resultaten in de cache om DNS aanvragen te verminderen.</string>
-    <string name="ipfsgw_caption_custom_gateways">Aangepaste IPFS gateways</string>
+    <string name="useDnsCacheSummary">Gebruik resultaten in de cache om DNS-aanvragen te verminderen.</string>
+    <string name="ipfsgw_caption_custom_gateways">Aangepaste IPFS-gateways</string>
     <string name="app_details_repository_preferred">(voorkeur)</string>
     <string name="app_details_repository_button_prefer">Pakket­bron als standaard instellen</string>
     <string name="repo_list_info_text">Een pakket­bron is een bron van apps. Deze lijst toont alle toegevoegde pakket­bronnen. Inactieve pakket­bronnen worden niet gebruikt. \n \nAls een app in meerdere pakket­bronnen voorkomt, dan wordt de eerste pakket­bron in de lijst gebruikt. U kunt de volgorde veranderen door een pakket­bron ingedrukt te houden en te verplaatsen.</string>
@@ -242,14 +242,14 @@
     <string name="collapse">Inklappen</string>
     <string name="expand">Uitklappen</string>
     <string name="no_handler_app_generic">Er is geen app beschikbaar die dit kan afhandelen.</string>
-    <string name="pref_export_log_summary">Maakt een bestand met logcat uitvoer, handig voor debuggen. Voorzichtig, het kan gevoelige informatie bevatten!</string>
+    <string name="pref_export_log_summary">Maakt een bestand met logcat uitvoer, handig voor debuggen. Let op: het kan gevoelige informatie bevatten!</string>
     <string name="app_details_more_apps_by_author">Meer apps van %1$s</string>
     <string name="app_name_full_nightly">F-Nightly</string>
     <string name="app_name_basic_nightly">F-Nightly Basis</string>
     <string name="menu_about">Over</string>
     <string name="menu_discover">Ontdekken</string>
     <string name="menu_apps_my">Mijn apps</string>
-    <string name="my_apps_export_installed_apps">Exporteer app-lijst</string>
+    <string name="my_apps_export_installed_apps">Applijst exporteren</string>
     <string name="app_list_new">Nieuwe apps</string>
     <string name="app_list_recently_updated">Recent bijgewerkt</string>
     <string name="app_list_most_downloaded">Meest gedownload</string>
@@ -288,19 +288,19 @@
         <item quantity="one">%1$d update beschikbaar</item>
         <item quantity="other">%1$d updates beschikbaar</item>
     </plurals>
-    <string name="ipfsgw_summary_new">Download apps van IPFS web eindpunten</string>
+    <string name="ipfsgw_summary_new">Download apps van IPFS-webeindpunten</string>
     <string name="call_to_action_keepandroidopen">F-Droid loopt gevaar. Google verandert de manier waarop je apps op je apparaat installeert. We hebben je hulp nodig.</string>
     <string name="call_to_action_keepandroidopen_url">https://keepandroidopen.org</string>
     <string name="first_start_intro">Om te beginnen, synchroniseer de app databanken</string>
     <string name="first_start_offline">U bent offline. Verbind met het internet om te beginnen.</string>
     <string name="first_start_button">pakket­bronnen ophalen</string>
     <string name="first_start_metered">U gebruikt mobiele gegevens en er zal meer dan 10 MB gedownload worden. Druk op \'pakket­bronnen ophalen\' om toch te beginnen.</string>
-    <string name="no_repos_enabled">Geen pakket­bronnen beschikbaar. Voeg er een toe om te beginnen</string>
+    <string name="no_repos_enabled">Geen repositories beschikbaar. Voeg er een toe om te beginnen</string>
     <string name="search_filter_no_results">Geen overeenkomende apps\n\nGebruik minder zoektermen of filters</string>
     <string name="search_my_apps_no_results">Geen overeenkomende apps\n\nGebruik minder zoektermen</string>
     <string name="sort_title">Sorteren en compatibiliteit</string>
-    <string name="sort_by_name">Op naam sorteren</string>
-    <string name="sort_by_latest">Op recentheid sorteren</string>
+    <string name="sort_by_name">Sorteren op naam</string>
+    <string name="sort_by_latest">Sorteren op laatste update</string>
     <string name="filter_only_compatible">Toon alleen apps die compatibel zijn met dit apparaat</string>
     <string name="filter_button_save">Als standaard opslaan</string>
     <string name="filter_intro">Apps filteren op</string>
@@ -323,14 +323,14 @@
     <string name="pref_auto_updates_summary_always">Download en update apps dagelijks zelfs op mobiel netwerk wanneer het apparaat niet gebruikt wordt</string>
     <string name="pref_auto_updates_summary_never">Automatische updates uitgeschakeld • Apps moeten handmatig bijgewerkt worden</string>
     <string name="pref_repo_updates_title">Controleren op updates</string>
-    <string name="pref_repo_updates_summary_only_wifi">Regelmatig app updates ophalen vanuit databanken wanneer verbonden met Wi-Fi</string>
+    <string name="pref_repo_updates_summary_only_wifi">Regelmatig app-updates ophalen vanuit databanken wanneer verbonden met Wi-Fi</string>
     <string name="pref_repo_updates_summary_always">Regelmatig app updates ophalen vanuit databanken zelfs als verbonden met mobiel internet</string>
     <string name="pref_repo_updates_summary_never">Controleer niet op updates • Apps zullen verouderd worden</string>
     <string name="pref_category_network">Netwerk</string>
     <string name="pref_mirror_chooser_title">Selectie van download-mirror</string>
     <string name="pref_mirror_chooser_summary_random">Willekeurig</string>
-    <string name="pref_mirror_chooser_summary_prefer_foreign">Prefereer vanuit andere landen</string>
-    <string name="pref_proxy_title">Verbind via SOCKS proxy</string>
+    <string name="pref_mirror_chooser_summary_prefer_foreign">Voorkeur voor uit andere landen</string>
+    <string name="pref_proxy_title">Via een SOCKS-proxy verbinden</string>
     <string name="pref_proxy_disabled">Verbind met het Internet zonder proxy</string>
     <string name="pref_proxy_enabled">Gebruikt %s om te verbinden</string>
     <string name="pref_proxy_hint">Proxy word verwacht in host:port formaat</string>
@@ -344,8 +344,8 @@
     <string name="screenshots_metered">Raak aan om schermafbeeldingen te laden via mobiel netwerk</string>
     <string name="copy_link">Link kopiëren</string>
     <string name="app_no_compatible_versions">Deze app is niet compatibel met uw apparaat</string>
-    <string name="app_no_compatible_signer">Deze app kan niet geüpdate worden omdat alle versies een incompatibele handtekening hebben\n\nAls u geen updates ontvangt via andere kanalen is het misschien nodig om de app te deïnstalleren en te herinstalleren. De data van de app zal dan verloren gaan.</string>
-    <string name="app_no_compatible_signer_in_this_repo">Deze app kan niet geüpdate worden omdat er geen compatibele versies in de voorkeursdatabank staan\n\nProbeer de voorkeursdatabank te veranderen</string>
+    <string name="app_no_compatible_signer">Deze app kan niet worden bijgewerkt omdat alle versies een incompatibele handtekening hebben\n\nAls u op geen enkele andere manier updates ontvangt, moet u deze app mogelijk verwijderen en vervolgens opnieuw installeren. De gegevens van de app gaan dan verloren.</string>
+    <string name="app_no_compatible_signer_in_this_repo">Deze app kan niet worden bijgewerkt omdat de repository van uw voorkeur geen verenigbare versies bevat\n\nProbeer een andere repository als voorkeur in te stellen</string>
     <string name="app_no_auto_update">Automatisch updaten niet beschikbaar omdat de app gebouwd is voor een oude Android</string>
     <string name="app_issue_update_other_repo">Een update is beschikbaar in een andere databank. Verander voorkeursdatabank om te updaten</string>
     <string name="app_issue_not_available_title">App niet langer beschikbaar</string>
@@ -366,7 +366,7 @@
     <string name="app_details_install_error_text">Sorry! Er was een onverwachte fout tijdens het installeren van deze app</string>
     <string name="crash_report_text">Een onverwachte fout vond plaats. Dit is niet uw schuld. Zou u een e-mail willen sturen met de details om te helpen dit probleem op te lossen?</string>
     <string name="install_history_empty_state">Deze lijst is nog leeg\n\nWanneer u apps installeert, update of deïnstalleert zal hier een register verschijnen</string>
-    <string name="search_auto_keyboard">Open toetsenbord automatisch</string>
+    <string name="search_auto_keyboard">Toetsenbord automatisch openen</string>
     <string name="hide">Verbergen</string>
     <string name="category_group_summary_productivity">Kalenders, taken, klokken &amp; notities</string>
     <string name="category_group_summary_tools">Navigatie, weer, rekenmachines &amp; omrekenaars</string>
@@ -375,7 +375,7 @@
     <string name="category_group_summary_communication">E-mail, berichten &amp; sociale netwerken</string>
     <string name="category_group_summary_device">Launchers, toetsenborden, beveiliging &amp; thema\'s</string>
     <string name="category_group_summary_network">Browsers, VPNs, proxies &amp; firewalls</string>
-    <string name="category_group_summary_storage">Bestanden, gallerij, cloudsynchronizatie &amp; verleuteling</string>
+    <string name="category_group_summary_storage">Bestanden, galerij, cloudsynchronizatie &amp; versleuteling</string>
     <string name="category_group_summary_interests">Wetenschap, sport, tekenen &amp; recepten</string>
     <string name="category_group_summary_misc">Ongecategoriseerd</string>
     <string name="app_details_anti_features_title">Wat zijn Anti-Functies?</string>
@@ -420,8 +420,8 @@
         <item quantity="other">%1$d apps worden geïnstalleerd…</item>
     </plurals>
     <plurals name="notification_updating_title">
-        <item quantity="one">%1$d app wordt geüpdate…</item>
-        <item quantity="other">%1$d apps worden geüpdate…</item>
+        <item quantity="one">%1$d app wordt geüpdatet…</item>
+        <item quantity="other">%1$d apps worden geüpdatet…</item>
     </plurals>
     <plurals name="notification_update_success_title">
         <item quantity="one">%1$d app bijgewerkt</item>
@@ -437,10 +437,10 @@
     <string name="install_history_disabled_state">Installatiegeschiedenis is uitgeschakeld\n\nInstallaties, updates en deïnstallaties zullen niet worden geregistreerd</string>
     <string name="install_history_delete_ally">Verwijder installatiegeschiedenis</string>
     <string name="install_history_delete_text">Verwijder de installatiegeschiedenis?</string>
-    <string name="my_apps_header_recently_installed_apps">Recent geïnstalleerd</string>
+    <string name="my_apps_header_recently_installed_apps">Onlangs geïnstalleerd</string>
     <string name="clear_all">Wis alle</string>
     <string name="category_group_games">Spellen</string>
-    <string name="category_group_summary_games">Bord, kaart- &amp; feestspellen</string>
+    <string name="category_group_summary_games">Bord-, kaart- &amp; feestspellen</string>
     <string name="pref_auto_updates_only_only_when_open_app">Alleen als de app wordt geopend</string>
     <string name="pref_repo_updates_summary_only_when_open_app">Controleer alleen op updates als de app is geopend • Apps zullen verouderd raken</string>
     <string name="notification_channel_self_update_title">Zelf-update</string>

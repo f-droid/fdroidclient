@@ -494,4 +494,24 @@
     <string name="pref_auto_app_updates_only_always">Dagligen även på mobil-data</string>
     <string name="pref_auto_updates_only_immediately">Så fort som möjligt</string>
     <string name="pref_auto_updates_summary_immediately">Hämta och uppdatera appar så fort som en uppdatering finns tillgänglig</string>
+    <string name="onboarding_title">Välkommen till F-Droid</string>
+    <string name="onboarding_metered_title">Ladda ned över mobildata</string>
+    <string name="onboarding_metered_summary">Att hämta appinformation kommer att använda upp mer än 10 MB mobildata</string>
+    <string name="onboarding_wifi_title">Vänta på Wi-Fi</string>
+    <string name="onboarding_wifi_summary">Startar när du är ansluten</string>
+    <string name="onboarding_permission_title">Behörigheter</string>
+    <string name="onboarding_permission_summary">F-Droid behöver dessa behörigheter för att kunna fungera ordentligt</string>
+    <string name="onboarding_permission_install_apps_title">Installera appar</string>
+    <string name="onboarding_permission_notifications_title">Aviseringar</string>
+    <string name="onboarding_permission_notifications_summary">Låta dig veta när det finns tillgängliga uppdateringar</string>
+    <string name="onboarding_button_skip">Hoppa över tills vidare</string>
+    <string name="onboarding_button_finish">Slutför</string>
+    <string name="onboarding_permission_install_apps_summary">Krävs för att kunna installera och uppdatera appar\nGå tillbaka när det har beviljats</string>
+    <string name="onboarding_permission_doze_title">Bakgrundskontroller</string>
+    <string name="db_closed_migrating">Migrerar databasen…\n\nDetta kan ta lite tid</string>
+    <string name="onboarding_intro">Ditt pålitliga hem för fria mobilappar med öppen källkod</string>
+    <string name="onboarding_online">Vi gör dina appar redo medan du gör inställningar</string>
+    <string name="onboarding_permission_doze_summary">Kontrollera och installera uppdateringar i stängt läge</string>
+    <string name="app_beta_available">Version %s är tillgänglig</string>
+    <string name="app_beta_opt_in">Få beta-uppdateringar automatiskt</string>
 </resources>
