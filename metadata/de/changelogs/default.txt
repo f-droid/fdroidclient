@@ -1,0 +1,10 @@
+* „Zum Aktualisieren nach unten ziehen“ in Meine Apps
+* Berechtigungsabfrage beim neuen Onboarding
+* Anzeige der App-Berechtigungen in App-Details
+* Neue Option für automat. App-Updates: So bald wie möglich
+* App-Verknüpfungen für Meine Apps und Suche
+* Neue Apps in „Entdecken“ nach Hinzufügungsdatum
+* Anzeige in Suchergebnissen, wann Apps zuletzt aktualisiert wurden
+* Neue Ladeanimation für Entdecken
+* Beta-Abzeichen in App-Details mit Opt-in-Schalter
+* Verbesserte UX beim Filtern der App-Liste

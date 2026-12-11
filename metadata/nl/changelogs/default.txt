@@ -1,0 +1,10 @@
+* Naar beneden vegen om te verversen in ‘Mijn apps’ (vervangt het menu-item)
+* Om toestemming vragen tijdens de nieuwe onboarding-schermen
+* App-toestemmingen weergeven in de app-details
+* Nieuwe optie voor automatische app-updates: zo snel mogelijk
+* App-snelkoppelingen toevoegen voor ‘Mijn apps’ en ‘Zoeken’
+* Nieuwe apps sorteren op toevoegdatum in ‘Ontdekken’
+* Zoekresultaten tonen wanneer apps voor het laatst zijn bijgewerkt
+* Nieuwe laadanimatie voor het scherm ‘Ontdekken’
+* Een ‘beta’-badge weergeven in de app-details met een schakelaar om deel te nemen
+* De gebruikerservaring van het filter in de app-lijst verbeteren

@@ -470,4 +470,6 @@
     <string name="onboarding_title">歡迎來到 F-Droid</string>
     <string name="onboarding_wifi_title">等待 Wi-Fi</string>
     <string name="onboarding_permission_install_apps_title">安裝應用程式</string>
+    <string name="onboarding_intro">您值得信賴的免費開源行動應用程式之家</string>
+    <string name="onboarding_online">我們會在你設定期間準備好你的應用程式</string>
 </resources>

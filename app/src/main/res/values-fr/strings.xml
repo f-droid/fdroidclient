@@ -83,7 +83,7 @@
     <string name="apps">Applications</string>
     <string name="swap_connecting">Connexion</string>
     <string name="swap_confirm">Confirmez l\'échange</string>
-    <string name="swap_qr_isnt_for_swap">Le code QR que vous avez scanné ne semble pas être un code d’échange.</string>
+    <string name="swap_qr_isnt_for_swap">Le QR code scanné ne semble pas être un code d’échange.</string>
     <string name="repo_details">Dépôt</string>
     <string name="swap_cant_find_peers">Vous n\'avez pas trouvé ce que vous cherchiez ?</string>
     <string name="more">Plus</string>

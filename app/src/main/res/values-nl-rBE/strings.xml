@@ -185,7 +185,7 @@
     <string name="my_apps_ignore_dialog_title">Verberg probleem</string>
     <string name="my_apps_ignore_dialog_text">Het probleem met deze versie van\" %1$s\" zal genegeerd worden</string>
     <string name="my_apps_ignore_dialog_button">Verberg</string>
-    <string name="my_apps_export_installed_apps">Exporteer app-lijst</string>
+    <string name="my_apps_export_installed_apps">Applijst exporteren</string>
     <string name="app_list_new">Nieuwe apps</string>
     <string name="app_list_recently_updated">Recent geüpdatet</string>
     <string name="app_list_most_downloaded">Meest gedownload</string>

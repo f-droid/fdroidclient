@@ -456,4 +456,10 @@
     <string name="notification_self_update_title">Aplikacija „%s” je aktualizirana. Dodirni za otvaranje</string>
     <string name="category_group_summary_games">Društvene i kartaške igre</string>
     <string name="notification_channel_self_update_title">Samostalno aktualiziranje</string>
+    <string name="onboarding_permission_notifications_title">Obavijesti</string>
+    <string name="onboarding_permission_title">Dozvole</string>
+    <string name="app_details_permissions_section">Dozvole</string>
+    <string name="onboarding_permission_install_apps_title">Instaliraj aplikaciju</string>
+    <string name="onboarding_wifi_title">Čekaj na Wi-Fi</string>
+    <string name="onboarding_metered_title">Preuzmi s mobilnim podacima</string>
 </resources>

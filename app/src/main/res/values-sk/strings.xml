@@ -515,4 +515,29 @@
     </plurals>
     <string name="repo_add_fetch">Získať</string>
     <string name="app_details_permissions_button">Zobrazenie všetkých %d povolení</string>
+    <string name="onboarding_title">Vítajte v F-Droid</string>
+    <string name="onboarding_wifi_title">Počkať na Wi-Fi</string>
+    <string name="app_beta_available">Verzia %s dostupná</string>
+    <string name="app_beta_opt_in">Dostávať beta aktualizácie automaticky</string>
+    <string name="onboarding_permission_notifications_title">Notifikácie</string>
+    <string name="onboarding_intro">Váš spoľahlivý domov pre bezplatné a open source mobilné aplikácie</string>
+    <string name="onboarding_online">Zatiaľ čo si všetko nastavíte, pripravíme vaše aplikácie</string>
+    <string name="onboarding_metered_title">Sťahovanie cez mobilné dáta</string>
+    <string name="onboarding_metered_summary">Načítanie informácií o aplikáciách spotrebuje viac ako 10 MB mobilných dát</string>
+    <string name="onboarding_wifi_summary">Spustí sa, keď budete pripojení</string>
+    <string name="onboarding_permission_title">Povolenia</string>
+    <string name="onboarding_permission_summary">F-Droid potrebuje tieto povolenia, aby správne fungoval</string>
+    <string name="onboarding_permission_install_apps_title">Inštalácia aplikácií</string>
+    <string name="onboarding_permission_install_apps_summary">Potrebné na inštaláciu a aktualizáciu aplikácií\nPo schválení sa vráťte späť</string>
+    <string name="onboarding_permission_notifications_summary">Oznámi vám, keď sú k dispozícii aktualizácie</string>
+    <string name="onboarding_permission_doze_title">Kontroly na pozadí</string>
+    <string name="onboarding_permission_doze_summary">Kontroluje a inštaluje aktualizácie aj keď je aplikácia zatvorená</string>
+    <string name="onboarding_button_skip">Zatiaľ preskočiť</string>
+    <string name="onboarding_button_finish">Dokončiť</string>
+    <string name="db_closed_migrating">Migrovanie databázy…\n\nMôže to chvíľu trvať</string>
+    <string name="last_updated_short">Aktualizované %1$s</string>
+    <string name="pref_auto_app_updates_only_wifi">Denne, iba cez Wi-Fi</string>
+    <string name="pref_auto_app_updates_only_always">Denne, aj cez mobilné dáta</string>
+    <string name="pref_auto_updates_only_immediately">Čo najskôr</string>
+    <string name="pref_auto_updates_summary_immediately">Stiahne a aktualizuje aplikácie hneď, ako je aktualizácia k dispozícii</string>
 </resources>

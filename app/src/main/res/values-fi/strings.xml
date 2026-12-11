@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="SignatureMismatch">Uusi versio on allekirjoitettu eri avaimella kuin vanha. Asentaaksesi uuden version, vanha täytyy ensin poistaa. Toimi näin ja yritä uudelleen. (Huomaa, että poistaminen hävittää kaiken sovelluksen sisäisen tiedon.)</string>
-    <string name="installIncompatible">Sovellus ei ole yhteensopiva laitteesi kanssa. Asennetaanko silti?</string>
+    <string name="installIncompatible">Sovellus ei ole yhteensopiva laitteesi kanssa. Asennetaanko se silti?</string>
     <string name="version">Versio</string>
     <string name="delete">Poista</string>
     <string name="updates">Päivitykset</string>
@@ -306,7 +306,7 @@
     <string name="pref_dyn_colors_title">Käytä järjestelmän värejä</string>
     <string name="pref_dyn_colors_summary">Käytä dynaamisia värejä järjestelmän asetuksista</string>
     <string name="pref_language_summary">Avaa järjestelmän kieliasetukset</string>
-    <string name="pref_auto_updates_only_wifi">Vain Wi-Fi-verkossa</string>
+    <string name="pref_auto_updates_only_wifi">Vain WiFi-verkossa</string>
     <string name="pref_auto_updates_only_always">Aina (myös mobiilidatalla)</string>
     <string name="pref_auto_updates_only_never">Ei koskaan</string>
     <string name="pref_auto_updates_summary_only_wifi">Lataa ja päivitä sovelluksia päivittäin, kun Wi-Fi on käytössä eikä laitetta käytetä</string>
@@ -390,7 +390,7 @@
     <string name="category_group_summary_media">Musiikki, podcastit ja e-kirjojen lukijat</string>
     <string name="category_group_summary_communication">Sähköposti, viestit ja sosiaaliset verkostot</string>
     <string name="category_group_summary_device">Launcherit, näppäimistöt, turvallisuus ja teemat</string>
-    <string name="category_group_summary_network">Selaimet, VPN:ät, proxyt ja palomuurit</string>
+    <string name="category_group_summary_network">Selaimet, VPN:t, proxyt ja palomuurit</string>
     <string name="category_group_summary_storage">Tiedostot, galleria, pilvisynkronointi ja salaus</string>
     <string name="category_group_summary_interests">Tiede, urheilu, piirtäminen ja reseptit</string>
     <string name="category_group_summary_misc">Luokittelemattomat</string>
@@ -484,4 +484,37 @@
     <string name="app_details_permissions_title_normal">Automaattisesti myönnetty (%d)</string>
     <string name="app_details_permissions_title_custom">Mukautettu (%d)</string>
     <string name="permissions_colon">Käyttöoikeudet: %1$d</string>
+    <string name="onboarding_title">Tervetuloa F-Droidiin</string>
+    <string name="onboarding_intro">Luotettu lähteesi vapaille ja avoimen lähdekoodin sovelluksille</string>
+    <string name="onboarding_online">Valmistelemme sovelluksesi asennuksen aikana</string>
+    <string name="onboarding_metered_title">Lataa mobiiliyhteydellä</string>
+    <string name="onboarding_metered_summary">Sovellustietojen lataaminen tulee käyttämään enemmän kuin 10 Mt mobiiliyhteyttä</string>
+    <string name="onboarding_wifi_title">Odota WiFi-yhteyttä</string>
+    <string name="onboarding_wifi_summary">Alkaa kun olet yhteydessä</string>
+    <string name="onboarding_permission_title">Luvat</string>
+    <string name="onboarding_permission_summary">F-Droid tarvitsee nämä luvat toimiakseen kunnolla</string>
+    <string name="onboarding_permission_install_apps_title">Asenna sovelluksia</string>
+    <string name="onboarding_permission_install_apps_summary">Tarpeen sovellusten asentamiseksi ja päivittämiseksi\nPalaa takaisin kun olet hyväksynyt</string>
+    <string name="onboarding_permission_notifications_title">Ilmoitukset</string>
+    <string name="onboarding_permission_notifications_summary">Kertoo kun päivityksiä on saatavilla</string>
+    <string name="onboarding_permission_doze_title">Taustatarkistukset</string>
+    <string name="onboarding_permission_doze_summary">Tarkista ja asenna päivityksiä taustalla</string>
+    <string name="onboarding_button_skip">Ohita toistaiseksi</string>
+    <string name="onboarding_button_finish">Viimeistele</string>
+    <string name="db_closed_migrating">Vaihdetaan tietokantaa...\n\nTämä voi viedä jonkin aikaa</string>
+    <string name="last_updated_short">Päivitetty %1$s</string>
+    <string name="pref_auto_updates_summary_immediately">Lataa ja asenna sovellukset heti kun päivityksiä on saatavilla</string>
+    <string name="pref_auto_updates_only_immediately">Mahdollisimman pian</string>
+    <string name="pref_auto_app_updates_only_always">Päivittäin myös mobiiliyhteydellä</string>
+    <string name="pref_auto_app_updates_only_wifi">Päivittäin vain WiFi-yhteydellä</string>
+    <string name="app_details_permissions_title_runtime">Ajoaika (%d)</string>
+    <string name="app_beta_available">Versio %s on saatavilla</string>
+    <string name="app_beta_opt_in">Hanki beta-päivitykset automaattisesti</string>
+    <string name="repo_add_preview_title">Esikatsele ohjelmavarasto</string>
+    <string name="repo_add_fetch">Nouda</string>
+    <string name="notification_channel_privileged_extension_migration_title">Etuoikeutettu laajennus</string>
+    <string name="notification_channel_privileged_extension_migration_description">Ilmoittaa, kun käyttäjän toimia tarvitaan etuoikeutetun laajennuksen pois vaihtamiseksi.</string>
+    <string name="notification_privileged_extension_migration_title">Päivitykset vaativat käyttäjän toimia!</string>
+    <string name="notification_privileged_extension_migration_title_sdk25">\"Salli tuntemattomat lähteet\" ei ole käytössä!</string>
+    <string name="notification_privileged_extension_migration_text">%1$s käyttää nyt Androidin sisäänrakennettua asennusohjelmaa. Sinun täytyy antaa %1$s \"salli tuntemattomat lähteet\"-lupa käyttääksesi kyseistä asennusohjelmaa ja hyväksyä jokainen asennus ensimmäisen kerran.</string>
 </resources>
