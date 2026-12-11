@@ -22,8 +22,8 @@ android {
     targetSdk = 37
     // Version name: X.Y.Z-alphaN
     // Version code: XXXYYYZNN
-    versionCode = 2001000
-    versionName = "2.1.0-alpha0"
+    versionCode = 2001001
+    versionName = "2.1.0-alpha1"
 
     testInstrumentationRunner = "org.fdroid.HiltTestRunner"
   }
