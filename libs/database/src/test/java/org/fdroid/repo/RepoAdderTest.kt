@@ -36,6 +36,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import org.fdroid.CompatibilityChecker
 import org.fdroid.LocaleChooser.getBestLocale
+import org.fdroid.database.FDroidDatabase
 import org.fdroid.database.FDroidDatabaseInt
 import org.fdroid.database.Mirror
 import org.fdroid.database.NewRepository
@@ -94,6 +95,7 @@ internal class RepoAdderTest {
   private val localeList = LocaleListCompat.getDefault()
 
   init {
+    every { (db as FDroidDatabase).getRepositoryDao() } returns repoDao
     every { db.getRepositoryDao() } returns repoDao
     every { digest.update(any(), any(), any()) } just Runs
     every { digest.update(any<Byte>()) } just Runs

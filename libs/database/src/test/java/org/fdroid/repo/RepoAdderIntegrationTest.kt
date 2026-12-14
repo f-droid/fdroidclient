@@ -17,6 +17,7 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.fdroid.CompatibilityChecker
+import org.fdroid.database.FDroidDatabase
 import org.fdroid.database.FDroidDatabaseInt
 import org.fdroid.database.NewRepository
 import org.fdroid.database.Repository
@@ -50,7 +51,7 @@ internal class RepoAdderIntegrationTest {
   private val repoAdder: RepoAdder
 
   init {
-    every { db.getRepositoryDao() } returns repoDao
+    every { (db as FDroidDatabase).getRepositoryDao() } returns repoDao
     repoAdder =
       RepoAdder(
         context = context,
