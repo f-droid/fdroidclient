@@ -12,6 +12,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -154,11 +155,16 @@ fun Main(onListeningForIntent: () -> Unit = {}) {
     extraNavigationEntries(navigator)
   }
   // show main onboarding, if first start, or permissions are missing
+  var hasShownMainOnboarding by rememberSaveable { mutableStateOf(false) }
   LaunchedEffect(mainModel.mainOnboardingState.show) {
-    if (mainModel.mainOnboardingState.isFirstStart) {
+    if (!hasShownMainOnboarding && mainModel.mainOnboardingState.isFirstStart) {
       navigator.replaceLast(NavigationKey.MainOnboardingWelcome)
-    } else if (!mainModel.mainOnboardingState.permissionState.acceptable) {
+      hasShownMainOnboarding = true
+    } else if (
+      !hasShownMainOnboarding && !mainModel.mainOnboardingState.permissionState.acceptable
+    ) {
       navigator.replaceLast(NavigationKey.MainOnboardingPermissions)
+      hasShownMainOnboarding = true
     }
   }
   MainContent(
