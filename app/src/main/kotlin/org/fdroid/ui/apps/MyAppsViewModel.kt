@@ -88,7 +88,7 @@ constructor(
             } as? DownloadRequest
           InstalledAppItem(
             packageName = app.packageName,
-            name = app.name ?: "Unknown app",
+            name = app.getName(localeList) ?: "Unknown app",
             installedVersionName = app.installedVersionName ?: "???",
             installedVersionCode = app.installedVersionCode ?: 0,
             lastUpdated = app.lastUpdated,

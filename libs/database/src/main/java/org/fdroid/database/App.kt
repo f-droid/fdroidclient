@@ -364,8 +364,14 @@ public data class AppListItem
 internal constructor(
   public override val repoId: Long,
   public override val packageName: String,
-  @ColumnInfo(name = "localizedName") public override val name: String? = null,
-  @ColumnInfo(name = "localizedSummary") public override val summary: String? = null,
+  @ColumnInfo(name = "localizedName")
+  @Deprecated("Use getName() method instead.")
+  public override val name: String? = null,
+  @ColumnInfo(name = "localizedSummary")
+  @Deprecated("Use getSummary() method instead.")
+  public override val summary: String? = null,
+  @ColumnInfo(name = "name") internal val internalName: LocalizedTextV2? = null,
+  @ColumnInfo(name = "summary") internal val internalSummary: LocalizedTextV2? = null,
   public val lastUpdated: Long,
   public val categories: List<String>? = null,
   internal val antiFeatures: String?,
@@ -382,6 +388,14 @@ internal constructor(
 ) : MinimalApp {
   @delegate:Ignore
   private val antiFeaturesDecoded by lazy { fromStringToMapOfLocalizedTextV2(antiFeatures) }
+
+  public fun getName(localeList: LocaleListCompat): String? {
+    return internalName.getBestLocale(localeList)
+  }
+
+  public fun getSummary(localeList: LocaleListCompat): String? {
+    return internalSummary.getBestLocale(localeList)
+  }
 
   public override fun getIcon(localeList: LocaleListCompat): FileV2? {
     return localizedIcon
