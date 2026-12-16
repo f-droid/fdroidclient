@@ -14,6 +14,7 @@ import mu.KotlinLogging
 import org.acra.ACRAConstants.DATE_TIME_FORMAT_STRING
 import org.acra.ReportField
 import org.acra.ReportField.USER_CRASH_DATE
+import org.acra.data.CrashReportData
 import org.acra.dialog.CrashReportDialogHelper
 import org.fdroid.ui.FDroidContent
 
@@ -24,6 +25,16 @@ class CrashActivity : ComponentActivity() {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
     val helper = CrashReportDialogHelper(this, intent)
+
+    val reportData =
+      try {
+        helper.reportData
+      } catch (e: Exception) {
+        log.error(e) { "Error getting report data: " }
+        finish()
+        return
+      }
+
     setContent {
       BackHandler {
         log.info { "back nav, cancelling report..." }
@@ -32,7 +43,7 @@ class CrashActivity : ComponentActivity() {
       }
       FDroidContent {
         Crash(
-          isOldCrash = isOldCrash(helper.reportData.getString(USER_CRASH_DATE)),
+          isOldCrash = isOldCrash(reportData.getString(USER_CRASH_DATE)),
           onCancel = {
             helper.cancelReports()
             finishAfterTransition()
@@ -41,20 +52,19 @@ class CrashActivity : ComponentActivity() {
             helper.sendCrash(comment, userEmail)
             finishAfterTransition()
           },
-          onSave = { uri, comment -> onSave(helper, uri, comment) },
+          onSave = { uri, comment -> onSave(reportData, uri, comment) },
         )
       }
     }
   }
 
-  private fun onSave(helper: CrashReportDialogHelper, uri: Uri, comment: String): Boolean {
+  private fun onSave(reportData: CrashReportData, uri: Uri, comment: String): Boolean {
     return try {
-      val crashData =
-        helper.reportData.apply {
-          if (comment.isNotBlank()) {
-            put(ReportField.USER_COMMENT, comment)
-          }
+      val crashData = reportData.apply {
+        if (comment.isNotBlank()) {
+          put(ReportField.USER_COMMENT, comment)
         }
+      }
       contentResolver.openOutputStream(uri, "wt")?.use { outputStream ->
         outputStream.write(crashData.toJSON().encodeToByteArray())
       } ?: throw IOException("Could not open $uri")
