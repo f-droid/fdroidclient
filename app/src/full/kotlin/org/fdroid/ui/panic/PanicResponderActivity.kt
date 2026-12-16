@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import dagger.hilt.android.AndroidEntryPoint
 import info.guardianproject.panic.Panic
 import info.guardianproject.panic.PanicResponder
+import info.guardianproject.panic.PanicResponder.receivedTriggerFromConnectedApp
 import mu.KotlinLogging
 import org.fdroid.ui.settings.AppIcon
 
@@ -37,16 +38,19 @@ class PanicResponderActivity : AppCompatActivity() {
     // received intent from panic app
     log.info { "Received Panic Trigger..." }
 
-    // FIXME: we should ideally also check the signature of the connected app,
-    //  not only the package name as it could be a fake app occupying the same package name
-    val receivedTriggerFromConnectedApp = PanicResponder.receivedTriggerFromConnectedApp(this)
-
-    if (receivedTriggerFromConnectedApp) {
-      if (viewModel.hideApp) {
-        viewModel.changeAppIcon(AppIcon.Calculator)
-      }
-      if (viewModel.resetRepos) {
-        viewModel.resetDb()
+    if (receivedTriggerFromConnectedApp(this)) {
+      val callerPackageName = getCallerPackageName(this)
+      if (viewModel.isAllowedTrigger(callerPackageName)) {
+        if (viewModel.hideApp) {
+          viewModel.changeAppIcon(AppIcon.Calculator)
+        }
+        if (viewModel.resetRepos) {
+          viewModel.resetDb()
+        }
+      } else {
+        // unset panic app as current one has same package name, but different signature
+        log.error { "Panic trigger from package with unexpected signature: $callerPackageName" }
+        viewModel.setTriggerPackageName(null)
       }
     }
 

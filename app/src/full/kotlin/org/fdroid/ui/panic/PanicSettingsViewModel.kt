@@ -1,12 +1,16 @@
 package org.fdroid.ui.panic
 
+import android.app.Activity
 import android.app.Application
 import android.content.SharedPreferences
 import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.content.pm.PackageManager.GET_SIGNATURES
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
@@ -14,6 +18,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import info.guardianproject.panic.Panic
 import info.guardianproject.panic.PanicResponder
 import info.guardianproject.panic.PanicResponder.PREF_TRIGGER_PACKAGE_NAME
+import info.guardianproject.panic.PanicResponder.getTriggerPackageName
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,12 +31,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import mu.KotlinLogging
 import org.fdroid.database.FDroidDatabase
+import org.fdroid.index.IndexUtils.getPackageSigner
 import org.fdroid.repo.RepoPreLoader
 import org.fdroid.settings.OnboardingManager
 import org.fdroid.settings.SettingsManager
 import org.fdroid.ui.settings.AppIcon
 import org.fdroid.ui.settings.AppIconManager
 import org.fdroid.utils.IoDispatcher
+import org.fdroid.utils.isInstalled
+
+private const val PREF_PANIC_APP_SIGNER = "prefPanicAppSigner"
 
 @HiltViewModel
 class PanicSettingsViewModel
@@ -58,6 +67,9 @@ constructor(
 
   val exitApp
     get() = settingsManager.prefs.getBoolean("pref_panic_exit", true)
+
+  private val triggerSigners
+    get() = settingsManager.prefs.getStringSet(PREF_PANIC_APP_SIGNER, null)
 
   private val pm = app.packageManager
   private val _state = MutableStateFlow(PanicSettingsState())
@@ -109,10 +121,11 @@ constructor(
   init {
     settingsManager.prefs.registerOnSharedPreferenceChangeListener(syncExitHidePrefs)
     ioScope.launch {
+      // set initial UI state
       val apps =
         listOf(null) +
           PanicResponder.resolveTriggerApps(pm).map { info -> info.activityInfo.toPanicApp() }
-      val selected = PanicResponder.getTriggerPackageName(application)
+      val selected = getTriggerPackageName(application)
       _state.value =
         PanicSettingsState(
           panicApps = apps,
@@ -123,6 +136,8 @@ constructor(
               getPanicApp(selected)
             },
         )
+      // migrate existing installations
+      addSignersForExistingInstalls()
     }
     // react to panic app changes right away
     viewModelScope.launch {
@@ -133,7 +148,6 @@ constructor(
   }
 
   override fun onCleared() {
-    super.onCleared()
     // remove listener to avoid leaks
     settingsManager.prefs.unregisterOnSharedPreferenceChangeListener(syncExitHidePrefs)
   }
@@ -168,7 +182,7 @@ constructor(
     PanicApp(packageName = packageName, name = loadLabel(pm).toString())
 
   // provide a way to set this preference directly when receiving intent from panic app
-  fun setTriggerPackageName(triggerPackageName: String) {
+  fun setTriggerPackageName(triggerPackageName: String?) {
     // update the flow so the drop-down shows the correct value selected
     prefsFlow.update {
       it.toMutablePreferences().apply { this[PREF_TRIGGER_PACKAGE_NAME] = triggerPackageName }
@@ -177,4 +191,55 @@ constructor(
     // additionally update the state so that the drop-down preview shows the correct value
     _state.update { it.copy(selectedPanicApp = getPanicApp(triggerPackageName)) }
   }
+
+  fun pinTriggerSigners(packageName: String?) {
+    ioScope.launch {
+      val signers = getSigners(packageName)
+      log.info { "Pinning certs for $packageName: $signers" }
+      settingsManager.prefs.edit { putStringSet(PREF_PANIC_APP_SIGNER, signers) }
+    }
+  }
+
+  /**
+   * Returns true if the pinned trigger signers intersect with the signers of the given package
+   * name. This is used to determine if a panic trigger is allowed from a given package.
+   */
+  fun isAllowedTrigger(packageName: String?): Boolean {
+    // we may not have had a chance to pin signers for existing installs: race condition
+    addSignersForExistingInstalls()
+
+    // now we can check allowed signers
+    if (packageName == null) return false
+    val pinnedSigners = triggerSigners ?: return false
+    val signers = getSigners(packageName)
+    return pinnedSigners.intersect(signers ?: emptySet()).isNotEmpty()
+  }
+
+  @Suppress("DEPRECATION")
+  private fun getSigners(packageName: String?): Set<String>? {
+    if (packageName == null) return null
+    val packageInfo =
+      try {
+        pm.getPackageInfo(packageName, GET_SIGNATURES)
+      } catch (e: PackageManager.NameNotFoundException) {
+        log.warn(e) { "Failed to get package info for $packageName" }
+        return null
+      }
+    return packageInfo.signatures?.map { getPackageSigner(it.toByteArray()) }?.toSet()
+  }
+
+  private fun addSignersForExistingInstalls() {
+    // set pinned signer for existing installations - can be removed after some time has passed
+    val triggerPackageName = getTriggerPackageName(application)
+    if (triggerSigners == null && !triggerPackageName.isNullOrEmpty()) {
+      if (isInstalled(application, triggerPackageName)) {
+        log.info { "Adding signers for existing panic trigger package $triggerPackageName" }
+        pinTriggerSigners(triggerPackageName)
+      } else {
+        log.warn { "Panic trigger package $triggerPackageName is not installed" }
+      }
+    }
+  }
 }
+
+fun getCallerPackageName(activity: Activity): String? = activity.callingActivity?.packageName
