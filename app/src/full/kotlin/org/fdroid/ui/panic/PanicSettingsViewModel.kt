@@ -242,13 +242,4 @@ constructor(
   }
 }
 
-fun getCallerPackageName(activity: Activity): String? {
-  // attempt various methods of determining the package that started this activity
-  if (activity.callingPackage != null) {
-    return activity.callingPackage
-  }
-  if (activity.callingActivity?.packageName != null) {
-    return activity.callingActivity?.packageName
-  }
-  return null
-}
+fun getCallerPackageName(activity: Activity): String? = activity.callingActivity?.packageName
